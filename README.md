@@ -78,6 +78,7 @@ Restart your app, then say **"run ContentAgent setup"**. It checks your connecti
 | `yt-video-research` | Research a video topic using competitors, transcripts and comments |
 | `instagram-research` | Research and rank public Instagram competitor posts |
 | `outliner` | Workshops a video idea and outlines it before scripting |
+| `content-interview` | Interviews a video idea into a loose script outline |
 | `script-writer` | Writes long- and short-form scripts in your voice |
 | `packager` | Plans the title and thumbnail together |
 | `titles` | Writes and scores titles and short-form hook text |
