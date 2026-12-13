@@ -79,7 +79,7 @@ python3 $V/scripts/manifest.py lock D captions.enabled pacing.cutsPerMin
 The bank is a growing library, not a fixed set. Each template is a folder `D/templates/<id>/index.html` registered in `templates[]` (`id, name, category, path, variables, durationSec, use, layouts, profiles, build, origin`).
 
 - **Starter templates** (from `init`) use `../_brand.css` tokens, so they restyle to the brand automatically on render. Remove any that don't fit the creator's style.
-- **Extracted templates** come from `mograph-snatcher` or from frames of the creator's videos. Recreate them as HTML that renders on its own in an iframe. HyperFrames output is fine. Prefer brand tokens over hard-coded colours.
+- **Extracted templates** come from `mograph-remix` (its `bank-add` registers them here) or from frames of the creator's videos. Recreate them as HTML that renders on its own in an iframe. HyperFrames output is fine. Prefer brand tokens over hard-coded colours.
 - **New templates** that a style calls for but nothing supplies: build them in the motion style from `motionGraphics.motion`. Match the starter pattern: `[data-var]` text slots filled from the URL query, and `body[data-loop]` to loop the preview.
 - Categories: titles, lower-thirds, callouts, data, lists, quotes, social-proof, frames, dividers, captions, ctas, transitions, backgrounds.
 

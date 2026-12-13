@@ -17,7 +17,8 @@ Any AI app on the user's own machine that supports skills and MCP: Claude Deskto
 | Content OS MCP | Default; optional if declined | API key from the Content OS API page (`cos_…`), added as a bearer token to `https://the-content-os.com/api/mcp` | Profile, style, boards, ideas, scripts, analytics, links |
 | vidIQ MCP | No | Sign in to their own vidIQ account | Competitor and niche data, keyword and outlier research, benchmarks |
 | Image generation | No | Any image-generation MCP or API key the user already has | Thumbnails, carousel slides, repurposed assets |
-| Deepgram | For `video-breakdown` | Their own API key in `DEEPGRAM_API_KEY` | Word-timed transcripts of short-form videos |
+| Deepgram | For `video-breakdown` and the editing skills | Their own API key in `DEEPGRAM_API_KEY` | Word-timed transcripts for breakdowns, cuts, captions and chapters |
+| Inworld TTS | No | Their own API key in `INWORLD_API_KEY` | The built-in voiceover in `faceless-video`; any other TTS or a recording also works |
 | Apify | No | Apify MCP or API key | Downloading Reels and TikToks when yt-dlp is blocked |
 | Web search | No | Whatever the host tool provides | Research and fact checks |
 
@@ -164,6 +165,10 @@ Follow `knowledge/standalone.md` after the user declines the Content OS connecti
 `b-roll` plans and renders full-frame cutaways from user-supplied video clips while preserving original audio. It does not claim a stock-footage library, AI generation or an editable editor timeline.
 
 Additional production skills render source-preserving B-roll and short clips, mix supplied music and sound effects, assemble image-based shorts, and render Blender object turntables. Motion-reference captures frames for analysis; full recreation needs an available motion-design tool. Screen-recording, AI-media and editor-connection discover compatible host tools; their presence alone does not establish a working provider or editor integration.
+
+`full-edit` runs a whole edit from raw footage: `rough-cut`, `level-audio`, a beat plan, graphics built from the Video Manifest template bank or a motion tool, face-centred punch-in zooms and graphic overlays composited with ffmpeg (`composite.py`), `subtitles`, and a contact-sheet check for static stretches. It renders a new file and never edits an existing editor timeline. `level-audio` measures loudness range and true peak with ffmpeg and evens speech with `speechnorm` before a linear `loudnorm` pass. `subtitles` turns a word-timed transcript into an SRT or burned-in word-highlighted captions styled from the manifest's `captions` and `brand`.
+
+`faceless-video` takes a topic through research, a script, a voiceover, a Deepgram transcript, a validated shot list and sequential style-referenced images to a Ken Burns render with captions. `mograph-remix` extracts a YouTube video's motion graphics as HyperFrames templates and a style guide, saves them to a HyperFrames library or the Video Manifest's template bank (`tpl.py bank-add`, never replacing creator templates), and can edit new footage in that style. `yt-description` writes a long-form description from the channel's latest descriptions, a transcript of the final export and a local link registry; Content OS has no description field, so it is delivered in chat and saved locally.
 
 `yt-video-research` extends topic research with video and transcript breakdowns and public-comment analysis, using vidIQ when available and other sources otherwise. Save research to the idea only when the user requests it, preserving existing research.
 
