@@ -21,7 +21,7 @@ board.json
     clips     kicker?, title?, highlight?, titleCue?, items [{at?, crop?, cue?, label?}], chips? [{text, cue}]
               an item he will supply later is {placeholder "16:9" | "9:16" | "1:1", asset "<part>-<n>", cue, label?}
               rows? [3, 1] stacks the items in rows of one shared width, top row first
-    zoom      box [x, y, w, h] as fractions of the canvas, cue
+    zoom      box [x, y, w, h] as fractions of the canvas, cue, ring? (false hides the highlight ring)
     none      layout only
     free      items placed by pixel, see revise.py
   The page shows each option as a still with everything revealed. Cues are kept for the build.

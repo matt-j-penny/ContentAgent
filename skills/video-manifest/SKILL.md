@@ -100,6 +100,14 @@ Apply their corrections to the JSON, lock those paths, and re-render. Repeat unt
 
 Re-running the skill with a new source is an update: analyse only the new source, merge by the priority rules, skip `_locked` paths, add new templates to the bank, bump the version, and re-render. Tell the user which values changed.
 
+### Ratings
+
+The creator can rate graphics 1-5 after a video (a ratings JSON with `id`, `rating`, `note` per graphic). Register the file as a `rate-N` source under `sources/rate-N/`, then append one entry per rated graphic to that template's `ratings[]`: `{score, note, video, source, date}`. Add the graphic to the bank first if it isn't there, with `path` pointing at its real HTML source, not a rendered video. If the manifest folder has a `templates/_play.html` player, graphics that only expose `window.setTime(t)` preview through `templates/_play.html?src=<path>&dur=<s>`. Never overwrite or average away old entries; ratings accumulate across videos.
+
+Ratings are evidence, not rules. Do not turn them into `triggers`, `never`, or style rules, and do not lock them as preferences.
+
 ## How other skills should use it
 
 Read `manifest.json` and select the profile matching the output format. Run `python3 $V/scripts/manifest.py resolve D --profile <id>` to deep-merge it over `base` (arrays replace base arrays). Follow the relevant rules and QA for the current task; do not imply that the manifest performs editing itself. `rough-cut` can use its pacing settings. Use available templates where appropriate.
+
+Factor in `templates[].ratings` when choosing graphics. Ratings only weight the choice: fit to the moment, layout and the manifest's rules come first. Among graphics that fit, lean toward higher average scores and toward the qualities the notes praise, and away from what low scores and notes point to. Trust an average more as the count grows; one rating is a nudge. A low-rated template can still be used when it is clearly the best fit, and an unrated one is neutral. Read notes for the reason behind a score.

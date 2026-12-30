@@ -98,7 +98,7 @@ Restart your app, then say **"run ContentAgent setup"**. It checks your connecti
 | `subtitles` | Word-highlighted captions burned in, or an SRT, in your caption style |
 | `capcut-editor` | Create a new editable CapCut rough-cut draft on macOS |
 | `audio-design` | Mix supplied music and timed sound effects under video |
-| `b-roll` | Plan and insert supplied video cutaways over existing footage |
+| `b-roll` | Find free stock footage, then insert it or your own clips over your video |
 | `short-clip` | Reframe a selected interval as a vertical clip |
 | `face-tracking` | Find face positions for a face-following crop |
 | `gaze-analysis` | Propose camera/screen layouts from corroborated cues |
@@ -119,7 +119,7 @@ Video-manifest and editing workflows use local files. Video analysis and rough c
 
 The CapCut integration creates new single-source drafts only. It requires macOS and CapCut; close CapCut before draft creation. Its draft format has not yet been verified against every CapCut version.
 
-Video creation dependencies vary by skill. Local clips, B-roll, audio mixes and faceless videos need ffmpeg. Screen recording, AI generation and third-party editors require compatible tools to be available in the host. The CapCut bridge currently creates new drafts only and has not been live-tested against every version.
+Free stock search in `b-roll` needs a free API key from Pixabay, Pexels or Unsplash. Video creation dependencies vary by skill. Local clips, B-roll, audio mixes and faceless videos need ffmpeg. Screen recording, AI generation and third-party editors require compatible tools to be available in the host. The CapCut bridge currently creates new drafts only and has not been live-tested against every version.
 
 Captions (`subtitles`) render with Pillow and ffmpeg and bundle the OFL-licensed Inter font. `full-edit` builds graphics with the Video Manifest template bank, `graphics-remix`, HyperFrames or Remotion, and composites them with ffmpeg; it does not place overlays in CapCut. `faceless-video` needs an image generator the host can use and, for the built-in voiceover, `INWORLD_API_KEY`. `graphics-remix` needs yt-dlp, uv and Node.js (HyperFrames). `yt-description` needs yt-dlp.
 

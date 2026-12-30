@@ -168,9 +168,11 @@ function drawStill(canvas, part, o) {
     if (v.kind === 'zoom' && v.zoom) {
       s.style.transformOrigin = '0 0';
       s.style.transform = `translate(${v.zoom.x * 1920}px,${v.zoom.y * 1080}px) scale(${v.zoom.s})`;
-      const ring = box(el('div', {className: 'ring'}), v.box[0] * 1920, v.box[1] * 1080, v.box[2] * 1920, v.box[3] * 1080);
-      ring.style.borderWidth = 5 / v.zoom.s + 'px';
-      s.append(ring);
+      if (v.ring !== false) {
+        const ring = box(el('div', {className: 'ring'}), v.box[0] * 1920, v.box[1] * 1080, v.box[2] * 1920, v.box[3] * 1080);
+        ring.style.borderWidth = 5 / v.zoom.s + 'px';
+        s.append(ring);
+      }
     }
   }
   if (v.kind === 'template') drawTemplate(canvas, o, at, region);

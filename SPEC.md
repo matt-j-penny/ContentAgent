@@ -162,7 +162,7 @@ Follow `knowledge/standalone.md` after the user declines the Content OS connecti
 
 `audio-design` mixes user-supplied music and timed sound effects into a new local video with dialogue-driven ducking. It preserves the source and does not bundle unverified music or sound-effect licences.
 
-`b-roll` plans and renders full-frame cutaways from user-supplied video clips while preserving original audio. It does not claim a stock-footage library, AI generation or an editable editor timeline.
+`b-roll` searches Pixabay, Pexels and Unsplash with the user's own API keys, then plans and renders full-frame cutaways from those or user-supplied video clips while preserving original audio. It does not claim AI generation or an editable editor timeline.
 
 Additional production skills render source-preserving B-roll and short clips, and mix supplied music and sound effects. Screen-recording and editor-connection discover compatible host tools; their presence alone does not establish a working provider or editor integration.
 

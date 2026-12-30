@@ -70,10 +70,10 @@ Show the outline and revise it with them until they approve it.
 
 ## Save
 
-Where it lives:
+Save only after the user approves the outline.
 
-- **Default:** local in `contentagent-work/outlines/<idea>.md`, and in the conversation.
-- **If the user wants it in the app:** read the premise first, then add the intro and chapter headings as toggles under what is already there (add, don't replace), in the HTML format from [`references/content-os.md`](references/content-os.md).
+- **Content OS with an existing idea (default):** Re-read the idea's current Premise immediately before saving. Append the approved video plan and revised bullet points below the existing Premise as a new version. Use the intro and chapter headings as toggles, with the corresponding bullets and any nested bullets in each toggle body, using the HTML format in [`references/content-os.md`](references/content-os.md). Call `update_content_idea` with the existing `premise` HTML followed by the new HTML so all previous content stays intact. Follow a different destination if the user requests one.
+- **Content OS with no existing idea:** Keep the approved outline in the conversation and save it locally in `contentagent-work/outlines/<idea>.md` when file access is available.
 - **Standalone:** save the approved outline as `outline.md` in the idea folder (`contentagent/ideas/<slug>/`), appending without overwriting existing work. With no file access, leave it in the conversation.
 - **If the user asks for a storyboard:** `create_storyboard_section` for each chapter in order, and `create_video_segment` for each beat. Check `list_storyboard_sections` first so you don't duplicate.
 

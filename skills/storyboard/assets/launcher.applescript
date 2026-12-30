@@ -19,7 +19,7 @@ on run
 	set logFile to (POSIX path of (path to library folder from user domain)) & "Logs/storyboard-" & boardPort & ".log"
 	if not isUp(boardURL) then
 		do shell script "export PATH=/opt/homebrew/bin:/usr/local/bin:$PATH; nohup python3 " & quoted form of kit & " serve " & quoted form of board & " " & boardPort & " > " & quoted form of logFile & " 2>&1 < /dev/null &"
-		repeat 60 times
+		repeat 240 times
 			if isUp(boardURL) then exit repeat
 			delay 0.25
 		end repeat
