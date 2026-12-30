@@ -10,7 +10,7 @@ Use when: you just want pauses gone fast. Not when: you need bad takes or repeat
 
 **PySceneDetect** — github.com/Breakthrough/PySceneDetect · BSD-3 · `pip install scenedetect[opencv]`
 Best at: finding every hard cut and fade in a video, outputting timecodes/CSV, splitting into shot files, saving a thumbnail per shot.
-Use when: breaking down a reference video's pacing, extracting shots for B-roll, or prepping per-shot analysis (pairs well with `mograph-remix` and `youtube-editing-style`).
+Use when: breaking down a reference video's pacing, extracting shots for B-roll, or prepping per-shot analysis (pairs well with `graphics-remix` and `youtube-editing-style`).
 
 **LosslessCut** — github.com/mifi/lossless-cut · GPL-2.0 · desktop app (brew `--cask losslesscut`)
 Best at: hand-trimming and merging huge files instantly with no re-encode, stream/track picking, chapter markers.
@@ -67,7 +67,7 @@ Best at: React-coded videos with props/data, Studio preview, captions, maps, ser
 Use when: data-driven or templated videos, reusable branded compositions, or anything already in the Remotion stack. Check the license for companies over 3 people.
 
 **HyperFrames** — github.com/heygen-com/hyperframes · Apache-2.0 · `npx skills add heygen-com/hyperframes`
-Best at: plain HTML + GSAP compositions rendered to video, built for agents; ~450 ready-made blocks (transitions, titles, captions, charts, maps); lint/preview/render CLI. ContentAgent's `mograph-remix` uses it. Its `reverse-any-video` skill rebuilds a video frame for frame as an editable project (HyperFrames Pro, paid).
+Best at: plain HTML + GSAP compositions rendered to video, built for agents; ~450 ready-made blocks (transitions, titles, captions, charts, maps); lint/preview/render CLI. ContentAgent's `graphics-remix` uses it. Its `reverse-any-video` skill rebuilds a video frame for frame as an editable project (HyperFrames Pro, paid).
 Use when: agent-written motion graphics, overlays and explainers without a React build. Usually the first choice for new motion graphics. Agent-ready.
 
 **Manim** — github.com/ManimCommunity/manim · MIT · `pip install manim` (needs LaTeX for equations)
@@ -162,7 +162,7 @@ Use when: a sketchy or doodled explainer.
 
 **REA Video** — github.com/JuneYaooo/rea-video · Apache-2.0 · `claude plugin marketplace add JuneYaooo/rea-video` · agent-ready
 Best at: breaking any video down shot by shot (filmed, AI or coded; timing, framing, camera, fonts) and saying how to remake it.
-Use when: studying a reference video. To rebuild its graphics as templates in the creator's style use `mograph-remix`. Take ideas, don't copy.
+Use when: studying a reference video. To rebuild its graphics as templates in the creator's style use `graphics-remix`. Take ideas, don't copy.
 
 **pixelfx** — github.com/patch-gg/pixelfx · MIT · npm/clone · agent-ready
 Best at: 244 code pixel-art effects (fire, explosions, magic, weather, UI, transitions, critters), recolorable, sprite-sheet export, plus a skill to make new ones.

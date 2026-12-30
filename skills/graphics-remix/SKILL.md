@@ -1,44 +1,55 @@
 ---
-name: mograph-remix
+name: graphics-remix
 description: >
-  Give it a YouTube URL and it finds every motion graphic in the video, recreates each one as a
-  reusable HyperFrames template, and learns the video's graphic style. Give it a new video too and
-  it edits that video with motion graphics in the same style, even when the topic and script are
-  completely different. Templates can be saved to a HyperFrames template library. Use when the
-  user says "/mograph-remix", "steal the motion graphics style from <youtube url>", "edit my video
-  with graphics like <youtube url>", "extract the motion graphics from this video", or gives a
-  YouTube URL plus their own footage and wants matching graphics. Extract-only also covers "snatch the
-  motion graphics from <url>" and "turn the graphics in this video into templates", and can save the
-  templates into the creator's Video Manifest template bank.
+  Learn from the motion graphics in any video, from a link or a file on the computer. Explain how a
+  graphic works, recreate one graphic, turn every graphic into reusable HyperFrames templates with a
+  style guide, or edit the user's own footage with graphics in the same style. Use when the user points
+  at a video and wants its graphics studied, recreated, extracted, saved as templates or matched, for
+  example "recreate this graphic", "how was this graphic made", "make templates from the graphics in
+  this video" or "edit my video with graphics like this one". Templates can be saved to a HyperFrames
+  library or the creator's Video Manifest template bank.
 metadata:
-  version: 1.0.0
-  last_updated: 2026-12-13
+  version: 2.0.0
+  last_updated: 2026-12-30
 ---
 
-# mograph-remix
+# Graphics remix
 
 Follow [references/before-you-start.md](references/before-you-start.md) for Content OS or standalone mode.
 
-The pipeline runs: style source URL, then find the graphics, then templates and a style guide, then save them to the library. If the user gave a new video, it continues: edit the new video with graphics in that style.
+The full pipeline runs: source video, then find the graphics, then templates and a style guide, then save them to the library. If the user gave a new video, it continues: edit the new video with graphics in that style.
 
 ```
 SKILL = the folder containing this SKILL.md     (scripts live in $SKILL/scripts)
 S     = uv run -q $SKILL/scripts/snatch.py      (download, scan, dense frames)
 T     = uv run -q $SKILL/scripts/tpl.py         (template contract, instancing, library)
 TR    = uv run -q $SKILL/scripts/transcribe.py  (Deepgram word timestamps)
-CFG   = ~/.config/mograph-remix/config.json
-RUN   = ./mograph-remix/<source-video-id>/      (in the current working directory)
+CFG   = ~/.config/graphics-remix/config.json    (older installs: ~/.config/mograph-remix/config.json)
+RUN   = ./graphics-remix/<source-video-id>/     (in the current working directory)
 ```
 
 ## 0. Setup gate
 
-Read `CFG`. If it does not exist, or the user asks to change setup, follow `references/setup.md` before doing anything else. That step checks the tools and finds the template library, asking only if it cannot tell which one to use. If `CFG` exists and `library.mode` is `library`, run `$T lib-check`; if it is `manifest`, check that its `manifest.json` still exists. If it fails, or the config has the old `library.path` shape, tell the user why and re-run setup's library steps (3–5).
+An **explain** job skips this step and needs only ffmpeg and uv, plus yt-dlp for a link.
+
+Read `CFG`. If only the older path exists, use that. If neither exists, or the user asks to change setup, follow `references/setup.md` before doing anything else. That step checks the tools and finds the template library, asking only if it cannot tell which one to use. If `CFG` exists and `library.mode` is `library`, run `$T lib-check`; if it is `manifest`, check that its `manifest.json` still exists. If it fails, or the config has the old `library.path` shape, tell the user why and re-run setup's library steps (3–5).
 
 ## 1. Work out the job
 
-- **Style source** (required): a YouTube URL. If it is missing, ask for it.
+- **Source** (required): a link or a local video file. If it is missing, ask for it. Use footage the user supplies or can access.
 - **Range**: the user may limit the scan, for example "only the first 2 minutes". Pass it on as `--until`.
-- **New video** (optional): a local file path or a URL, the footage to edit. With it, the job is **remix** (sections 2–5). Without it, the job is **extract** (sections 2–3, then finish).
+- **New video** (optional): a local file path or a URL, the footage to edit.
+
+Then pick the job:
+
+| Job | When | Do |
+|---|---|---|
+| **Explain** | They want to know how a graphic works | Sections 1–4 of `references/extract.md`, then answer from `analysis.md`. Build nothing |
+| **One graphic** | They point at one graphic or a moment | Section 2 for that graphic only. With a timecode, skip the sparse scan. Save it only if they want to reuse it. For their own version, fill it with their content and brand |
+| **Extract** | They want the graphics or the style | Sections 2–3, then 5 |
+| **Remix** | They also gave a new video | Sections 2–5 |
+
+If HyperFrames can't run, build with another motion tool the user has connected, or deliver the analysis and say what is missing. Don't claim a template was built.
 
 ## 2. Extract the graphics
 
@@ -82,7 +93,7 @@ Follow `references/extract.md`. It produces:
      After the last `lib-add`, verify the save. For each gallery with a `url`, open it in the browser and use `find` to confirm every new template name is on the page. Scroll to one card and screenshot it to check that the preview plays. If a name is missing, fix it before telling the user the templates are saved.
    - **`manifest`**: for each template, run:
      ```bash
-     $T bank-add RUN/templates/<name> <CFG.library.manifest> --meta '{"id": "<name>-<source-video-id>", "name": "<Readable Name>", "source": "<youtube url>"}'
+     $T bank-add RUN/templates/<name> <CFG.library.manifest> --meta '{"id": "<name>-<source-video-id>", "name": "<Readable Name>", "source": "<url or file name>"}'
      ```
      Add `category`, `layouts` (`full`, `split`, …, matching the manifest's layout library) and `profiles` when they're clear from the source. The duration, variables and when-to-use come from `template.json`. Running it again with the same id replaces that extracted template; it never replaces a starter or creator template. Then run `video-manifest`'s `manifest.py render` on the manifest folder and open `manifest.html` to check the new templates preview in the bank.
 
@@ -98,8 +109,8 @@ Follow `references/edit.md`: get the footage, transcribe it, plan the graphics, 
 ## 5. Finish
 
 Write `RUN/INDEX.md`. It lists:
-- the source title and URL
-- the templates in a table with id, source timecode as a `&t=` link, kind, variables, path, check status and library id
+- the source title and its URL or file name
+- the templates in a table with id, source timecode (a `&t=` link for YouTube), kind, variables, path, check status and library id
 - for a remix, the edit project path and render path.
 
 Tell the user, in at most four lines:

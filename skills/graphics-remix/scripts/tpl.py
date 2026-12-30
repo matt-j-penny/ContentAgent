@@ -1,4 +1,4 @@
-"""Template tooling for mograph-remix.
+"""Template tooling for graphics-remix.
 
 A template is a folder holding template.hft (the canonical source, written with
 the __COMP__ placeholder; see references/template-contract.md) plus fonts/ and assets/.
@@ -234,7 +234,10 @@ def cmd_instance(a):
     print(proj / "compositions" / f"{inst}.html")
 
 
-CFG = Path.home() / ".config" / "mograph-remix" / "config.json"
+CFG = Path.home() / ".config" / "graphics-remix" / "config.json"
+OLD_CFG = Path.home() / ".config" / "mograph-remix" / "config.json"
+if OLD_CFG.exists() and not CFG.exists():
+    CFG = OLD_CFG
 ANCHOR_RE = re.compile(r"(?:const|let|var) TEMPLATES = \[\n")
 
 
@@ -419,10 +422,10 @@ def cmd_lib_add(a):
 
     entry = {"id": tid, "category": "mg", "features": [], **meta, "path": f"Assets/templates/{tid}.html"}
     body = ",\n".join(f"    {k}: {json.dumps(v)}" for k, v in entry.items())
-    block = f"  {{ // mograph-remix\n{body},\n  }},\n"
+    block = f"  {{ // graphics-remix\n{body},\n  }},\n"
     for g in galleries:
         f = Path(g["file"]).expanduser()
-        s = re.sub(r"  \{ // mograph-remix\n    id: " + re.escape(json.dumps(tid)) + r",.*?\n  \},\n", "", f.read_text(), flags=re.S)
+        s = re.sub(r"  \{ // (?:mograph|graphics)-remix\n    id: " + re.escape(json.dumps(tid)) + r",.*?\n  \},\n", "", f.read_text(), flags=re.S)
         m, _ = gallery_block(s)
         f.write_text(s[:m.end()] + block + s[m.end():])
 

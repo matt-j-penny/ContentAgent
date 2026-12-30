@@ -35,7 +35,7 @@ Follow the chosen repo's own instructions for structure and rendering, with the 
 | Raw footage to finished edit | `full-edit` |
 | Add cutaways | `b-roll` |
 | Review graphics before building them | `storyboard` |
-| Reuse another video's motion-graphics style | `mograph-remix` |
+| Study, recreate or match the graphics in another video | `graphics-remix` |
 | Edit a screen recording and webcam together | `screen-recording` |
 | Put text or graphics behind the speaker | `rotoscope` |
 | Captions | `subtitles` |

@@ -14,7 +14,7 @@ Follow [references/before-you-start.md](references/before-you-start.md) for Cont
 
 ## Requirements
 
-ffmpeg and ffprobe, Python 3, `DEEPGRAM_API_KEY` for transcription (see `transcribe`), and a way to build motion graphics: the Video Manifest's template bank, `mograph-remix` templates, HyperFrames or Remotion (Node.js), or another motion tool the host actually has. Face-centred zooms use `face-tracking` (OpenCV). If something is missing, say what and how to install it; never ask for API keys in chat.
+ffmpeg and ffprobe, Python 3, `DEEPGRAM_API_KEY` for transcription (see `transcribe`), and a way to build motion graphics: the Video Manifest's template bank, `graphics-remix` templates, HyperFrames or Remotion (Node.js), or another motion tool the host actually has. Face-centred zooms use `face-tracking` (OpenCV). If something is missing, say what and how to install it; never ask for API keys in chat.
 
 ## Settings come from the Video Manifest
 
@@ -70,7 +70,7 @@ Write `beats.json`:
 - `role`: one of `hook`, `promise`, `setup`, `point`, `evidence`, `demo`, `payoff`, `punchline`, `transition`, `aside`. Flag the hook and the punchline; they're usually the two strongest beats.
 - `action`: `graphic` (a real showable worth rendering), `zoom` (emphasis, a reaction or a reveal), `caption-emphasis` (a word to highlight in the captions), or `none`.
 - `layout` (graphics only): `full-screen` (covers the footage: stat reveal, title card, section break), `overlay` (transparent, over the visible footage: lower-third, callout), or `split` (footage docked to part of the frame while a moving graphic fills the rest).
-- `template`: the manifest template bank entry or `mograph-remix` template it uses, chosen by the manifest's `motionGraphics.triggers` and each template's `use`, or `new`.
+- `template`: the manifest template bank entry or `graphics-remix` template it uses, chosen by the manifest's `motionGraphics.triggers` and each template's `use`, or `new`.
 - `reason` is never blank: it's what lets the plan be checked.
 
 Density: follow `motionGraphics.frequency`. Don't cluster beats within about 2 seconds of each other, leave the plain sections alone, and keep real stretches of plain talking-head. Show the user the plan as one short table (id, time, role, action, what's shown) and carry on.
@@ -81,7 +81,7 @@ Density: follow `motionGraphics.frequency`. Don't cluster beats within about 2 s
 
 Build each `graphic` beat at the canvas size, matched to the brand and the manifest's motion language: quick in and out, nothing static for longer than `pacing.maxStaticSec` (about 4–5 seconds when unset), elements landing on the spoken word (`motionGraphics.sync`).
 
-1. **Reuse first.** Fill a manifest template bank entry (`templates[]`, HTML with `[data-var]` slots) or a `mograph-remix` template with this beat's values. Use `motion-reference` or `mograph-remix` to recreate a style the user points at. Author a new graphic in the manifest's `motionGraphics.build.preferred` tool (HyperFrames, Remotion, or another available motion tool) only when nothing fits.
+1. **Reuse first.** Fill a manifest template bank entry (`templates[]`, HTML with `[data-var]` slots) or a `graphics-remix` template with this beat's values. Use `graphics-remix` to recreate a style the user points at. Author a new graphic in the manifest's `motionGraphics.build.preferred` tool (HyperFrames, Remotion, or another available motion tool) only when nothing fits.
 2. **Real assets.** When a beat names a tool, product or place, use its real logo or image, found through web search or supplied by the user, not generated. Numbers and stats come only from what is said in the video.
 3. **Render by layout:**
    - `full-screen`: an opaque MP4 for the beat's duration.

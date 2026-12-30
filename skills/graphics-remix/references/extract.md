@@ -3,10 +3,10 @@
 ## 1. Download
 
 ```bash
-$S download "<youtube-url>" ./mograph-remix
+$S download "<url-or-file>" ./graphics-remix
 ```
 
-The download goes into `./mograph-remix/<id>/` (this is `RUN`) and is capped at 1080p. `meta.json` holds the title, channel, duration and fps.
+The video goes into `./graphics-remix/<id>/` (this is `RUN`). Links are capped at 1080p; a local file is copied and the original is left alone. `meta.json` holds the title, channel, duration and fps.
 
 ## 2. Sparse scan
 

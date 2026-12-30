@@ -51,7 +51,7 @@ Also grab a few frames from the rendered video if one exists, or from the graphi
 1. `measure.py <file-or-url> --out sources/vid-N` gives cuts, shot lengths, loudness, silence, WPM, fillers, word gaps and frames. Uses Deepgram nova-2.
 2. Run the `youtube-editing-style` skill on the same source for the visual read: layouts, B-roll rules, captions, graphics, transitions, SFX, colour. Pass `--focus "layouts and PIP positions, layout switching, caption style, motion graphic style and placement, SFX mapping, J/L cuts"`. For long videos, analyse the first 4 min plus a middle section, and say which parts were watched.
 3. Look at the frames yourself (Read the jpgs) to confirm layout positions and graphic placement. Add 6–12 telling frames to `evidence.frames` with a note each.
-4. Template bank: run `mograph-snatcher` on URL sources (or pick graphics from frames) and add each recreated template to `templates/` + `templates[]` with `origin: "vid-N"`. Ask before doing this if there are more than ~8 graphics, since it's slow.
+4. Template bank: run `graphics-remix` on URL sources (or pick graphics from frames) and add each recreated template to `templates/` + `templates[]` with `origin: "vid-N"`. Ask before doing this if there are more than ~8 graphics, since it's slow.
 
 **stats.json → manifest**
 

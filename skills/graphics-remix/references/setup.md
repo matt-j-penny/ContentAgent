@@ -1,6 +1,6 @@
 # First-run setup
 
-Run this when `~/.config/mograph-remix/config.json` is missing, or when the user asks to change where templates are saved.
+Run this when `~/.config/graphics-remix/config.json` is missing, or when the user asks to change where templates are saved.
 
 ## 1. Tools
 
@@ -45,16 +45,16 @@ Look for a library first. Ask only when the search can't decide.
    - **`no template library found`**: ask: "No template library found. Where should templates go?" The options are:
      - **Create a new template library**: ask where (default `~/HyperFrames-Template-Library`), run `$T lib-init <path>`, and use its `config:` line.
      - **I have one somewhere else**: ask for the gallery path or URL, then build the config by hand: `{"mode": "library", "templates": "<Assets/templates folder>", "galleries": [{"file": "<template-library.html>", "url": "<url or null>"}]}`. To find which file a URL serves, use `lsof -nP -iTCP:<port> -sTCP:LISTEN` and read the server's code.
-     - **Keep them in this session only**: templates stay in `./mograph-remix/<video-id>/templates/`.
+     - **Keep them in this session only**: templates stay in `./graphics-remix/<video-id>/templates/`.
 2. If the user later says the templates went to the wrong place, re-run this step and take their answer.
 
 ## 4. Save config
 
 ```bash
-mkdir -p ~/.config/mograph-remix
+mkdir -p ~/.config/graphics-remix
 ```
 
-Write `~/.config/mograph-remix/config.json`:
+Write `~/.config/graphics-remix/config.json`:
 
 ```json
 {

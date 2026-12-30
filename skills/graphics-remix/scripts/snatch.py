@@ -2,14 +2,16 @@
 # requires-python = ">=3.10"
 # dependencies = ["pillow"]
 # ///
-"""Frame tooling for mograph-remix.
+"""Frame tooling for graphics-remix.
 
-  download <url> <root>                        -> root/<video-id>/source.mp4 + meta.json
+  download <url-or-file> <root>                -> root/<video-id>/source.mp4 + meta.json
   scan     <workdir> [--every 2] [--until S]   -> workdir/scan/sheet-NN.jpg (labeled contact sheets)
   dense    <workdir> <id> <start> <end> [--fps 6] -> workdir/segments/<id>/{clip.mp4, frames/, sheet-NN.jpg}
 """
 import argparse
 import json
+import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -74,9 +76,31 @@ def extract(src, out_dir, fps, start=0.0, end=None):
     return [(start + k / fps, p) for k, p in enumerate(files)]
 
 
+def add_local(src, root):
+    w = Path(root) / (re.sub(r"[^A-Za-z0-9_-]+", "-", src.stem).strip("-") or "video")
+    if w.exists():
+        raise SystemExit(f"{w} already exists: reuse it, or pick another root")
+    st = json.loads(subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+         "stream=width,height,r_frame_rate:format=duration", "-of", "json", str(src)],
+        check=True, capture_output=True, text=True).stdout)
+    v = st["streams"][0]
+    n, d = map(int, v["r_frame_rate"].split("/"))
+    w.mkdir(parents=True)
+    shutil.copy2(src, w / "source.mp4")
+    meta = {"id": w.name, "title": src.name, "channel": None, "duration": float(st["format"]["duration"]),
+            "webpage_url": None, "width": v["width"], "height": v["height"], "fps": round(n / d, 3)}
+    (w / "meta.json").write_text(json.dumps(meta, indent=2))
+    print(json.dumps({"workdir": str(w), **meta}, indent=2))
+
+
 def cmd_download(a):
+    if Path(a.url).expanduser().is_file():
+        return add_local(Path(a.url).expanduser(), a.root)
     vid = subprocess.run(["yt-dlp", "--ignore-config", "--no-playlist", "--print", "id", a.url],
                          check=True, capture_output=True, text=True).stdout.strip()
+    if not vid or Path(vid).name != vid or vid in (".", ".."):
+        raise SystemExit("Invalid video id returned by yt-dlp")
     w = Path(a.root) / vid
     w.mkdir(parents=True, exist_ok=True)
     run(["yt-dlp", "--ignore-config", "--no-playlist",
@@ -97,6 +121,10 @@ def cmd_scan(a):
 
 
 def cmd_dense(a):
+    if Path(a.id).name != a.id or a.id in ("", ".", ".."):
+        raise SystemExit("Use a segment name, not a path")
+    if a.start < 0 or a.end <= a.start or a.fps <= 0:
+        raise SystemExit("Use a start of 0 or more, a later end and a positive fps")
     w = Path(a.workdir)
     seg = w / "segments" / a.id
     seg.mkdir(parents=True, exist_ok=True)

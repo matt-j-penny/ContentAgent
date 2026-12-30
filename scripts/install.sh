@@ -4,6 +4,12 @@ set -e
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 dest="${1:-$HOME/.claude/skills}"
 mkdir -p "$dest"
+# Clear links to skills that were renamed or removed from this repo.
+for link in "$dest"/*; do
+  if [ -L "$link" ] && [ ! -e "$link" ]; then
+    case "$(readlink "$link")" in "$repo"/skills/*) rm "$link" ;; esac
+  fi
+done
 for dir in "$repo"/skills/*/; do
   name="$(basename "$dir")"
   target="$dest/$name"
