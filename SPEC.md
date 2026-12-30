@@ -174,6 +174,8 @@ Additional production skills render source-preserving B-roll and short clips, mi
 
 `instagram-research` studies public competitor posts and can rank user-supplied post data by creator/format median with sample-size safeguards. Data collection requires an available source; the skill never changes a feed automatically.
 
+`video-tool-finder` recommends open-source tools from a bundled, dated catalogue, preferring ContentAgent's own skills. It installs nothing without the user's go-ahead.
+
 `rotoscope` runs RobustVideoMatting locally to write a person matte and a transparent foreground clip, and can composite a graphic between the person and the background. RobustVideoMatting is GPL-3.0 and is downloaded on first use, not bundled.
 
 `face-tracking` uses the bundled YuNet model locally to provide time-stamped face positions for optional `short-clip` following. `gaze-analysis` produces reviewable camera/screen layout proposals from explicit transcript and cursor cues with calibrated head pose as an optional veto. It does not classify gaze from head orientation alone or edit an existing timeline.

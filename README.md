@@ -111,6 +111,7 @@ Restart your app, then say **"run ContentAgent setup"**. It checks your connecti
 | `screen-recording` | Plan, capture or edit a screen-share with available tools |
 | `ai-media` | Generate visual assets with an available image or video provider |
 | `editor-connection` | Discover and use available video-editor connections |
+| `video-tool-finder` | Pick the best free tool or repo for a video job from a catalogue of about 80 |
 
 Every skill checks for a new ContentAgent version once a week before it starts.
 
