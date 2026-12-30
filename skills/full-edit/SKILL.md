@@ -1,12 +1,14 @@
 ---
 name: full-edit
-description: "End-to-end edit of raw talking-head or narrated footage: rough cut (silences and bad takes), level the voice, then plan and build motion graphics, punch-in zooms and captions across the whole video in the creator's style, render it, and verify there are no dead stretches. Follows the creator's Video Manifest. Use when the user says '/full-edit', 'edit this video', 'do the full edit', 'raw footage to finished video', or wants graphics and zooms added throughout a talking-head video."
+description: "End-to-end edit of raw talking-head or narrated footage: rough cut (silences and bad takes), level the voice, then plan and build motion graphics, punch-in zooms and captions across the whole video in the creator's style, render it, and verify there are no dead stretches. Follows the creator's Video Manifest. Use when the user says '/full-edit', 'edit this video', 'do the full edit', 'raw footage to finished video', or wants graphics and zooms added throughout a talking-head video. Also use it to add captions, highlighted words or an SRT to a video."
 metadata:
-  version: 1.0.0
-  last_updated: 2026-12-13
+  version: 1.1.0
+  last_updated: 2026-12-30
 ---
 
 # Full edit
+
+**Only want captions?** Follow [references/captions.md](references/captions.md) and stop there.
 
 Raw clip in, finished video out. Two phases: cut it, then cover it in motion graphics that are actually rendered and placed, not just planned. Brand-matched, fast-moving, never a dead stretch, with enough plain talking-head left that it reads clean rather than noisy.
 
@@ -14,7 +16,7 @@ Follow [references/before-you-start.md](references/before-you-start.md) for Cont
 
 ## Requirements
 
-ffmpeg and ffprobe, Python 3, `DEEPGRAM_API_KEY` for transcription (see `transcribe`), and a way to build motion graphics: the Video Manifest's template bank, `graphics-remix` templates, HyperFrames or Remotion (Node.js), or another motion tool the host actually has. Face-centred zooms use `face-tracking` (OpenCV). If something is missing, say what and how to install it; never ask for API keys in chat.
+ffmpeg and ffprobe, Python 3, `DEEPGRAM_API_KEY` for transcription (see `rough-cut`), and a way to build motion graphics: the Video Manifest's template bank, `graphics-remix` templates, HyperFrames or Remotion (Node.js), or another motion tool the host actually has. Face-centred zooms use `face-tracking` (OpenCV). If something is missing, say what and how to install it; never ask for API keys in chat.
 
 ## Settings come from the Video Manifest
 
@@ -42,10 +44,10 @@ Make a new folder next to the source, for example `<source name> edit/`, and kee
 
 ## Phase 1: Rough cut
 
-1. `transcribe` the raw source (word-level, Deepgram by default).
-2. `rough-cut` with the manifest's pacing or the chosen gap threshold: silences and bad takes out, one combined keep-list, cut once with ffmpeg into `cut.mp4`. If the user also wants an editable CapCut draft of the cut, `capcut-editor` can create one from the same keep-list; the graphics below still go into the rendered file, because the CapCut integration doesn't place overlays yet.
-3. Measure the cut with `level-audio`'s step 1. If its loudness range or level is off the manifest's `audio.dialogue` target, level it into `cut-leveled.mp4` and use that from here on.
-4. `transcribe` the cut again. Every timestamp from here on is on the edited timeline.
+1. Transcribe the raw source with `rough-cut`'s transcription steps (word-level, Deepgram by default).
+2. `rough-cut` with the manifest's pacing or the chosen gap threshold: silences and bad takes out, one combined keep-list, cut once with ffmpeg into `cut.mp4`. If the user wants to finish in Premiere Pro or DaVinci Resolve, build the cut there from the same keep-list with `premiere-pro` or `davinci-resolve` (see **Finishing in an editor** below). If they also want an editable CapCut draft of the cut, `capcut-editor` can create one; the graphics below still go into the rendered file, because the CapCut integration doesn't place overlays yet.
+3. Measure the cut with step 1 of `audio-design`'s voice levelling. If its loudness range or level is off the manifest's `audio.dialogue` target, level it into `cut-leveled.mp4` and use that from here on.
+4. Transcribe the cut again. Every timestamp from here on is on the edited timeline.
 
 Don't skip or shorten this phase: graphics timed against uncut footage drift as soon as the cuts change.
 
@@ -109,9 +111,13 @@ python3 <SKILL_DIR>/scripts/composite.py composite.json --out graphics-pass.mp4
 
 Zooms ease in and out over `ramp` seconds (default 0.25) and must not overlap. Graphics are layered in list order, keep the video's own audio (a graphic's audio is not used) and must match the canvas aspect. Output must not already exist.
 
+### Finishing in an editor
+
+When the user edits in Premiere Pro or DaVinci Resolve, skip `composite.py` and place the same pieces in their timeline with `premiere-pro` or `davinci-resolve`: each rendered graphic at its `at` time on a track above the footage, each zoom as scale and position keyframes at the face centre, and captions as an SRT or a transparent caption track. Add to the timeline rather than rebuilding it, and read it back after each batch. Phase 4 then runs on the editor's export.
+
 ### Captions and sound
 
-- If `captions.enabled` is true for this profile, run `subtitles` on the composited video with a fresh transcript of it (or the cut's transcript, which is the same timeline) and pass the beats' `keyword`s to `--keywords`.
+- If `captions.enabled` is true for this profile, follow [references/captions.md](references/captions.md) on the composited video, with a fresh transcript of it (or the cut's transcript, which is the same timeline) and pass the beats' `keyword`s to `--keywords`.
 - If the manifest calls for music or sound effects and the user has supplied the files, use `audio-design` last. Don't add unlicensed music.
 
 ## Phase 4: Verify
@@ -121,7 +127,8 @@ Don't report the edit done until this passes.
 1. Make contact sheets of the final render every 2 seconds: `ffmpeg -i final.mp4 -vf "fps=1/2,scale=320:-1,tile=5x4" sheet-%02d.png`, and read every sheet.
 2. Flag any stretch longer than `motionGraphics.frequency.maxGapSec` (or `pacing.maxStaticSec` for short form) with no graphic, zoom or caption change. Add a beat there if the content has a showable; otherwise leave it and say why.
 3. Check the whole video: brand consistent across every graphic, nothing covering the face or sitting in a safe zone, nothing overlapping or cluttered, `split` footage filling its rect exactly, captions in sync, audio in sync and level.
-4. Fix and re-render to a new file until it's clean.
+4. Run `quality-control` on the final file. It measures the sound and format and finds leftover takes, black frames and spelling mistakes.
+5. Fix and re-render to a new file until it's clean.
 
 Then tell the user the final file path, how many graphics and zooms were placed, anything you couldn't build (missing logos, a template that didn't fit) and any placeholder assets they need to swap in. If the video belongs to a Content OS idea and its production checklist has an editing item, tick it with `set_idea_checklist_item`.
 

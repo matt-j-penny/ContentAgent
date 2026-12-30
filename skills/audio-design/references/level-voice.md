@@ -1,16 +1,6 @@
----
-name: level-audio
-description: "Even out a video's voice or narration when some parts are too loud and others too quiet, or bring a whole file up or down to a consistent level. Checks first whether the problem is overall loudness or uneven loudness within the file, measures loudness range and true peak with ffmpeg, evens out loud/quiet swings with speechnorm, then applies a final safe-level gain. Use when the user says the voice 'goes up and down', wants the volume 'evened out' or 'leveled', or asks to 'normalize the audio'."
-metadata:
-  version: 1.0.0
-  last_updated: 2026-12-13
----
+# Level the voice
 
-# Level audio
-
-You are doing a leveling pass on talking-head or narration audio: even out parts that are noticeably louder or quieter than the rest, and land the whole track at a safe, consistent level. This is corrective, not creative. Every change is measured before and after.
-
-Follow [references/before-you-start.md](references/before-you-start.md) for Content OS or standalone mode. Needs ffmpeg. Never overwrite the source file.
+Even out parts of a voice track that are louder or quieter than the rest, and land the whole track at a safe, consistent level. This corrects, it doesn't get creative. Measure before and after every change. Needs ffmpeg. Never overwrite the source file.
 
 ## Before starting
 

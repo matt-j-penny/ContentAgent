@@ -216,7 +216,7 @@ Use when: character-driven cartoon shorts. Watercolor fills are slow without a G
 
 **WhisperX** — github.com/m-bain/whisperX · BSD-2 · `pip install whisperx`
 Best at: Whisper + forced alignment for accurate word timestamps, plus speaker diarization (pyannote, needs a Hugging Face token).
-Use when: local, offline word-timed transcripts with speaker labels. ContentAgent's `transcribe` uses Deepgram by default.
+Use when: local, offline word-timed transcripts with speaker labels. ContentAgent's `rough-cut` uses Deepgram by default.
 
 **Subtitle Edit** — github.com/SubtitleEdit/subtitleedit · MIT · desktop app (Windows-first; runs on Mac via Mono/newer builds)
 Best at: hand-editing, syncing, converting and spell-checking SRT/ASS/VTT files.
@@ -268,7 +268,7 @@ Use when: premium voiceover, SFX or music via API.
 
 **Audacity** — github.com/audacity/audacity · GPL · desktop app
 Best at: manual audio cleanup — noise reduction, EQ, compression, multitrack mixing.
-Use when: a human is cleaning audio by ear. Agents should use ffmpeg filters / `level-audio`.
+Use when: a human is cleaning audio by ear. Agents should use ffmpeg filters / `audio-design`.
 
 ### 3D and scene tools
 

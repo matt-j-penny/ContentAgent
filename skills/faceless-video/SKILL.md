@@ -107,11 +107,11 @@ Each still gets a Ken Burns move, alternating zoom-in and zoom-out so consecutiv
 
 ## Stage 8: Captions
 
-Run `subtitles` on `video.mp4` with `$JOB/words.json`, word-by-word mode, into `video-captioned.mp4`. Use the Video Manifest's short-form caption style if there is one; otherwise the defaults, uppercase, 3 words a line, sitting in the lower third where the images were told to stay quiet. Pass the hook's key word and any numbers as `--keywords`.
+Follow `full-edit`'s [captions guide](../full-edit/references/captions.md) on `video.mp4` with `$JOB/words.json`, word-by-word mode, into `video-captioned.mp4`. Use the Video Manifest's short-form caption style if there is one; otherwise the defaults, uppercase, 3 words a line, sitting in the lower third where the images were told to stay quiet. Pass the hook's key word and any numbers as `--keywords`.
 
 ## Stage 9: Verify (always)
 
-Grab frames at the start, about a third in, two thirds in and near the end. Check: the image fills the frame with no black bars (including at the zoomed-out end of a Ken Burns move), captions are readable and not covering the subject, the highlighted word matches what's being said, no gaps between images. Fix and re-run the relevant stage. Then give the user the final file path.
+Grab frames at the start, about a third in, two thirds in and near the end. Check: the image fills the frame with no black bars (including at the zoomed-out end of a Ken Burns move), captions are readable and not covering the subject, the highlighted word matches what's being said, no gaps between images. Then run `quality-control` on the finished file. Fix and re-run the relevant stage. Then give the user the final file path.
 
 If this video came from a Content OS idea, save the finished script with `script-writer`'s rules (`script_idea` only, ask before replacing an existing one). In standalone mode keep everything in the job or idea folder.
 

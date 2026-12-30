@@ -178,16 +178,16 @@ def render_band(event, style, size, font_path):
 
 def probe(path):
     info = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries',
-                                               'format=duration:stream=codec_type,width,height', '-of', 'json', str(path)]))
+                                               'format=duration:stream=codec_type,width,height,r_frame_rate', '-of', 'json', str(path)]))
     video = next((s for s in info.get('streams', []) if s['codec_type'] == 'video'), None)
     if video is None:
         raise ValueError('Input has no video stream')
-    return video['width'], video['height'], float(info['format']['duration'])
+    return video['width'], video['height'], float(info['format']['duration']), video['r_frame_rate']
 
 
-def burn(video, evs, style, out):
+def burn(video, evs, style, out, alpha=False):
     from PIL import Image
-    width, height, duration = probe(video)
+    width, height, duration, fps = probe(video)
     if width % 2 or height % 2:
         raise ValueError('Video dimensions must be even for H.264 output')
     font_path = Path(style['fontFile']).expanduser() if style['fontFile'] else FONT
@@ -217,11 +217,17 @@ def burn(video, evs, style, out):
             entries.append((blank, duration - cursor))
         listing = ['ffconcat version 1.0'] + [f"file '{p.name}'\nduration {d:.4f}" for p, d in entries] + [f"file '{entries[-1][0].name}'"]
         (tmp / 'captions.ffconcat').write_text('\n'.join(listing) + '\n')
-        cmd = ['ffmpeg', '-nostdin', '-loglevel', 'error', '-n', '-i', str(video), '-f', 'concat', '-safe', '0',
-               '-i', str(tmp / 'captions.ffconcat'), '-filter_complex',
-               f'[1:v]format=rgba[c];[0:v][c]overlay=0:{top}:eof_action=pass:format=auto[v]',
-               '-map', '[v]', '-map', '0:a?', '-map_metadata', '0', '-c:v', 'libx264', '-crf', '18',
-               '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-t', f'{duration:.4f}', str(out)]
+        if alpha:
+            cmd = ['ffmpeg', '-nostdin', '-loglevel', 'error', '-n', '-f', 'concat', '-safe', '0',
+                   '-i', str(tmp / 'captions.ffconcat'), '-vf',
+                   f'format=rgba,pad={width}:{height}:0:{top}:color=0x00000000,fps={fps},format=argb',
+                   '-c:v', 'qtrle', '-t', f'{duration:.4f}', str(out)]
+        else:
+            cmd = ['ffmpeg', '-nostdin', '-loglevel', 'error', '-n', '-i', str(video), '-f', 'concat', '-safe', '0',
+                   '-i', str(tmp / 'captions.ffconcat'), '-filter_complex',
+                   f'[1:v]format=rgba[c];[0:v][c]overlay=0:{top}:eof_action=pass:format=auto[v]',
+                   '-map', '[v]', '-map', '0:a?', '-map_metadata', '0', '-c:v', 'libx264', '-crf', '18',
+                   '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-t', f'{duration:.4f}', str(out)]
         out.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(cmd, check=True)
 
@@ -232,15 +238,18 @@ def main():
     p.add_argument('--video', help='video to caption; timestamps must be on its timeline')
     p.add_argument('--out', help='new captioned video path')
     p.add_argument('--srt', help='write an SRT file')
+    p.add_argument('--overlay-out', help='write a transparent caption-only .mov (QuickTime Animation) sized and timed to --video, for placing in an editor')
     p.add_argument('--style', help='JSON style file; see SKILL.md')
     p.add_argument('--keywords', default='', help='comma-separated words always shown in the highlight colour')
     p.add_argument('--corrections', help='JSON {"auto": {"wrong": "Right"}, "flag": ["word"]}')
     p.add_argument('--until', type=float, help='only caption words starting before this second (for previews)')
     a = p.parse_args()
-    if not a.srt and not a.out:
-        p.error('Give --out (with --video) and/or --srt')
-    if a.out and not a.video:
-        p.error('--out needs --video')
+    if not (a.srt or a.out or a.overlay_out):
+        p.error('Give --out or --overlay-out (with --video), and/or --srt')
+    if (a.out or a.overlay_out) and not a.video:
+        p.error('--out and --overlay-out need --video')
+    if a.overlay_out and not a.overlay_out.lower().endswith('.mov'):
+        p.error('--overlay-out must be a .mov file')
     style = dict(DEFAULTS)
     if a.style:
         style.update(json.loads(Path(a.style).read_text()))
@@ -252,20 +261,25 @@ def main():
         words = [w for w in words if w['start'] < a.until]
     keywords = {core(k) for k in a.keywords.split(',') if k.strip()}
     chunks = chunk(words, style)
-    for target in (a.srt, a.out):
+    for target in (a.srt, a.out, a.overlay_out):
         if target and Path(target).expanduser().exists():
             raise ValueError(f'Output already exists: {target}')
     if a.srt:
         write_srt(chunks, style, Path(a.srt).expanduser())
         print(f'SRT: {a.srt} ({len(chunks)} captions)')
-    if a.out:
+    if a.out or a.overlay_out:
         if not shutil.which('ffmpeg') or not shutil.which('ffprobe'):
             raise ValueError('ffmpeg and ffprobe are required')
         video = Path(a.video).expanduser().resolve()
         if not video.is_file():
             raise ValueError(f'Video not found: {video}')
-        burn(video, events(chunks, style, keywords), style, Path(a.out).expanduser().resolve())
-        print(f'Captioned video: {a.out} ({len(chunks)} captions, {style["mode"]} mode)')
+        evs = events(chunks, style, keywords)
+        if a.out:
+            burn(video, evs, style, Path(a.out).expanduser().resolve())
+            print(f'Captioned video: {a.out} ({len(chunks)} captions, {style["mode"]} mode)')
+        if a.overlay_out:
+            burn(video, evs, style, Path(a.overlay_out).expanduser().resolve(), alpha=True)
+            print(f'Caption overlay: {a.overlay_out} (transparent, {len(chunks)} captions)')
     if flagged:
         print('Check these words in context: ' + ', '.join(flagged))
 

@@ -1,21 +1,13 @@
----
-name: subtitles
-description: "Add captions or subtitles to a video from a word-timed transcript: burned-in styled captions (word-by-word highlight or whole lines), an SRT file, or captions placed through a connected editor. Follows the creator's Video Manifest caption style. Use when the user asks for captions, subtitles, an SRT, word-by-word or highlighted captions, or 'TikTok-style' text on a video."
-metadata:
-  version: 1.0.0
-  last_updated: 2026-12-13
----
+# Captions
 
-# Subtitles
-
-Follow [references/before-you-start.md](references/before-you-start.md) for Content OS or standalone mode. Never overwrite source media.
+Adds captions to a video from word timings, in the creator's style. Used by `full-edit` and `faceless-video`. Never overwrite source media.
 
 ## Before starting
 
 1. **The video.** Captions must be timed to the file being captioned. For a rough-cut or edited video, transcribe the finished cut, not the raw footage, so every timestamp is on the edited timeline.
-2. **Word timings.** Use `transcribe` (Deepgram by default). A transcript without per-word timestamps can only make an SRT, not timed word highlights.
+2. **Word timings.** Use `rough-cut`'s transcription steps (Deepgram by default). A transcript without per-word timestamps can only make an SRT, not timed word highlights.
 3. **Style.** Read `contentagent/video-manifest/manifest.json` (or the manifest the user names), resolve the matching profile with `video-manifest`, and use its `captions` and `brand` sections. If `captions.enabled` is false for this profile, confirm the user wants captions anyway. With no manifest, use the defaults below and say so.
-4. **Where they go.** Burned into a new MP4 (default), an SRT file for upload or an editor, or native text in a connected editor through `editor-connection`. The CapCut integration does not add text yet, so for CapCut use the SRT or a burned-in render.
+4. **Where they go.** Burned into a new MP4 (default), an SRT file for upload or an editor, or a transparent caption track (`--overlay-out`) to lay over the footage in an editor.
 
 ## Build the style file
 
@@ -37,7 +29,7 @@ Keep captions inside the profile's `layouts.safeZones` and clear of the speaker'
 
 ## Render
 
-`<SKILL_DIR>` is this skill's folder. Needs Python 3, Pillow, ffmpeg and ffprobe.
+`<SKILL_DIR>` is the `full-edit` skill's folder. Needs Python 3, Pillow, ffmpeg and ffprobe.
 
 ```bash
 python3 <SKILL_DIR>/scripts/captions.py transcript.json --video cut.mp4 --out cut-captioned.mp4 \
@@ -49,6 +41,7 @@ python3 <SKILL_DIR>/scripts/captions.py transcript.json --video cut.mp4 --out cu
 - `--corrections` takes `{"auto": {"chatgpt": "ChatGPT"}, "flag": ["word"]}`: `auto` fixes misheard brand and product names silently, one word per key; `flag` prints words to check in context. Keep a `caption-corrections.json` next to the manifest and reuse it.
 - `--until 15` captions only the first 15 seconds, for a quick preview.
 - Use `--srt` alone (no `--video`) to make only a subtitle file.
+- `--overlay-out captions.mov` (with `--video`) writes the captions alone on a transparent track with the video's size, frame rate and length. Place it at 0:00 on a track above the footage in Premiere Pro or DaVinci Resolve.
 
 Outputs must not already exist. The audio is copied unchanged.
 

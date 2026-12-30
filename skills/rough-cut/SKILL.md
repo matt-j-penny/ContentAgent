@@ -1,9 +1,9 @@
 ---
 name: rough-cut
-description: "When the user wants to turn a raw talking-head or narrated video into a rough cut — strip dead air, and remove bad takes (false starts, repeated takes, fluffs/mistakes). Use when the user mentions 'rough cut,' 'remove the silences,' 'cut out the ums,' 'bad takes,' 'jump cuts,' or hands over raw talking-head/narration footage to clean up before a final edit. Finds every cut — dead air and bad takes alike — from the gaps and content of a word-level-timestamp transcript (Deepgram by default; other word-timed providers only when explicitly requested), then refines each one against a small local window of the audio before cutting, in ffmpeg or in a connected video editor."
+description: "Transcribe a video or audio file with the exact time of every word, and turn raw talking-head or narrated footage into a rough cut by removing dead air and bad takes (false starts, repeated takes, fluffs/mistakes). Use when the user asks to transcribe footage, needs word timings to find a moment or quote, mentions 'rough cut,' 'remove the silences,' 'cut out the ums,' 'bad takes,' 'jump cuts,' or hands over raw talking-head/narration footage to clean up before a final edit. Finds every cut — dead air and bad takes alike — from the gaps and content of a word-level-timestamp transcript (Deepgram by default; other word-timed providers only when explicitly requested), then refines each one against a small local window of the audio before cutting, in ffmpeg or in a connected video editor."
 metadata:
-  version: 2.0.0
-  last_updated: 2026-09-08
+  version: 3.0.0
+  last_updated: 2026-12-30
 ---
 
 # Rough Cut
@@ -11,6 +11,8 @@ metadata:
 You are an editor doing the first-pass cut on talking-head/narration footage: strip silence, remove bad takes, leave a clean assembly ready for a final polish pass. This is mechanical, not creative — every cut must be justified by the transcript and confirmed against the audio.
 
 Follow [references/before-you-start.md](references/before-you-start.md) for Content OS or standalone mode. Use the creator's local video manifest when available; it is a local editing rulebook, not a Content OS record. Never overwrite source media.
+
+**Only need a transcript?** Follow [references/transcribe.md](references/transcribe.md), hand over the word-timed file and stop there. Don't cut anything.
 
 ## Before Starting
 
@@ -41,7 +43,7 @@ ffmpeg -i input.mp4 -vn -acodec libmp3lame -q:a 2 source.mp3
 
 ### 2. Transcribe with word-level timestamps
 
-Use Deepgram word-level timestamps by default, through `transcribe` or another available Deepgram integration. If Deepgram is unavailable, explain what's missing and ask before using a different provider.
+Follow [references/transcribe.md](references/transcribe.md), which uses Deepgram word-level timestamps by default. If Deepgram is unavailable, explain what's missing and ask before using a different provider.
 
 Keep the word-level timestamp array — sentence-level timestamps aren't precise enough to find a clean cut point later.
 
@@ -75,6 +77,8 @@ Snap the cut to the start of that local silence, not the raw transcript timestam
 Combine every refined range from step 4 into a single sorted list of cuts, invert it into keep-ranges, and cut once — don't cut silence in one pass and bad takes in another.
 
 - **CapCut:** if `capcut-editor` is installed and the user wants a new editable draft, use its validated keep-list workflow. It supports one source video and requires CapCut to be closed for draft creation.
+- **Premiere Pro:** `premiere-pro` builds a sequence from the source and removes the cut ranges, working backwards from the end.
+- **DaVinci Resolve:** `davinci-resolve` sets up a project at the source frame rate and lays the keep ranges on a new timeline.
 - **Another connected editor:** use its supported tools to place cuts at the keep-list boundaries.
 - **ffmpeg only:** cut the keep segments in a single pass with `select`/`aselect` (avoids re-encoding N separate files and concatenating):
 

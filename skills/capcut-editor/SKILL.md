@@ -11,7 +11,7 @@ Requirements: macOS, CapCut desktop, `uv`, Python 3.10+, `ffprobe` and `ffmpeg`.
 
 ## Prepare a rough cut
 
-Use `rough-cut` and `transcribe` to build a word-timed plan. If a local `video-manifest` exists, choose the relevant format profile and apply its pacing preferences. From the user's project folder create:
+Use `rough-cut` to build a word-timed plan. If a local `video-manifest` exists, choose the relevant format profile and apply its pacing preferences. From the user's project folder create:
 
 ```
 projects/<job>/raw/<source-file>

@@ -45,4 +45,16 @@ with tempfile.TemporaryDirectory() as tmp:
     (root / 'line.json').write_text(json.dumps({'mode': 'line'}))
     subprocess.run(['python3', str(script), str(root / 'words.json'), '--video', str(root / 'source.mp4'),
                     '--out', str(root / 'line.mp4'), '--style', str(root / 'line.json')], check=True, capture_output=True)
-print('Caption grouping, SRT, burn-in timing, audio preservation and overwrite protection passed')
+    subprocess.run(['python3', str(script), str(root / 'words.json'), '--video', str(root / 'source.mp4'),
+                    '--overlay-out', str(root / 'captions.mov'), '--style', str(root / 'style.json')], check=True, capture_output=True)
+    info = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_name,pix_fmt,width,height,r_frame_rate:format=duration',
+                                               '-of', 'json', str(root / 'captions.mov')]))
+    st = info['streams'][0]
+    assert (st['codec_name'], st['pix_fmt'], st['width'], st['height'], st['r_frame_rate']) == ('qtrle', 'argb', 360, 640, '25/1'), st
+    assert abs(float(info['format']['duration']) - 3.0) < 0.1
+    def alpha(t, y):
+        raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-ss', str(t), '-i', str(root / 'captions.mov'), '-vf',
+                                       f'crop=360:80:0:{y}', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-'])
+        return sum(raw[i + 3] > 200 for i in range(0, len(raw), 4))
+    assert alpha(0.6, 280) > 40 and alpha(0.2, 280) == 0 and alpha(0.6, 0) == 0
+print('Caption grouping, SRT, burn-in timing, transparent overlay, audio preservation and overwrite protection passed')

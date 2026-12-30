@@ -1,6 +1,6 @@
 ---
 name: editor-connection
-description: Discover and use available video-editor integrations for a content project. Use when the user wants to edit in an installed or connected video editor, or asks which editor connection is available.
+description: Discover and use available video-editor integrations for a content project, and send Premiere Pro, DaVinci Resolve and CapCut work to the right skill. Use when the user wants to edit in an installed or connected video editor, wants to connect an AI app to a video editor, or asks which editor connection is available.
 ---
 
 # Video editor connections
@@ -11,7 +11,9 @@ Follow [references/before-you-start.md](references/before-you-start.md) to choos
 
 - **CapCut:** `capcut-editor`, when installed on macOS, can validate a keep-list and create a new single-source rough-cut draft. That integration does not yet edit existing drafts or export.
 - **Matt's Recordly:** `screen-recording` can use its optional installed CLI after checking the live app's capabilities. Do not assume other Recordly builds have the same CLI.
-- **Premiere Pro, DaVinci Resolve, Palmier Pro, Final Cut Pro or another editor:** inspect the current host's available connector, MCP tools or documented CLI. Use only operations that are actually exposed and work for the current app and project. A tool catalog, app installation, project file, or the name of an MCP server alone is not proof of a live connection. Do not assume equivalent operations exist across editors.
+- **Premiere Pro:** `premiere-pro` installs the connection and covers cuts, captions, graphics, zooms, markers and export.
+- **DaVinci Resolve:** `davinci-resolve` installs the connection and covers projects, timelines, graphics, captions, markers and renders.
+- **Palmier Pro, Final Cut Pro or another editor:** inspect the current host's available connector, MCP tools or documented CLI. Use only operations that are actually exposed and work for the current app and project. A tool catalog, app installation, project file, or the name of an MCP server alone is not proof of a live connection. Do not assume equivalent operations exist across editors.
 
 When multiple projects or running instances match, identify the intended one before changing it. If no compatible integration exists, explain what is missing and offer a supported file-based output or an edit plan. Do not silently switch editors or claim that all major editors are connected.
 

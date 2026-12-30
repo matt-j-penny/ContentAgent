@@ -91,13 +91,10 @@ Restart your app, then say **"run ContentAgent setup"**. It checks your connecti
 | `video-manifest` | Capture an editing style from project files, video and interviews |
 | `storyboard` | Review storyboard for motion graphics, checked against your Video Manifest |
 | `youtube-editing-style` | Analyse the editing style of a long-form or short video |
-| `transcribe` | Produce word-timed transcripts for editing |
-| `rough-cut` | Plan and make a transcript-based rough cut |
+| `rough-cut` | Transcribe with word timings, and cut out silences and bad takes |
 | `full-edit` | Raw footage to finished video: rough cut, levelled audio, motion graphics, zooms and captions |
-| `level-audio` | Even out loud and quiet speech and land the voice at a target loudness |
-| `subtitles` | Word-highlighted captions burned in, or an SRT, in your caption style |
 | `capcut-editor` | Create a new editable CapCut rough-cut draft on macOS |
-| `audio-design` | Mix supplied music and timed sound effects under video |
+| `audio-design` | Even out the voice, and mix in your music and sound effects |
 | `b-roll` | Find free stock footage, then insert it or your own clips over your video |
 | `short-clip` | Reframe a selected interval as a vertical clip |
 | `face-tracking` | Find face positions for a face-following crop |
@@ -106,6 +103,10 @@ Restart your app, then say **"run ContentAgent setup"**. It checks your connecti
 | `faceless-video` | One topic to a finished faceless video: script, voiceover, AI images, Ken Burns and captions |
 | `graphics-remix` | Study or recreate the motion graphics in any video, save them as templates, or edit your footage in that style |
 | `screen-recording` | Plan, capture or edit a screen-share with available tools |
+| `eye-contact` | Make the speaker look into the camera when they were reading or looking beside it |
+| `quality-control` | Check a finished video before you publish it, and list what to fix |
+| `premiere-pro` | Connect to Premiere Pro: cuts, captions, graphics, zooms, markers and export |
+| `davinci-resolve` | Connect to DaVinci Resolve: projects, timelines, graphics, captions and renders |
 | `editor-connection` | Discover and use available video-editor connections |
 | `video-toolbox` | Describe a graphic or video job; it picks the best of about 80 free tools and makes it in your style |
 
@@ -121,6 +122,8 @@ The CapCut integration creates new single-source drafts only. It requires macOS 
 
 Free stock search in `b-roll` needs a free API key from Pixabay, Pexels or Unsplash. Video creation dependencies vary by skill. Local clips, B-roll, audio mixes and faceless videos need ffmpeg. Screen recording, AI generation and third-party editors require compatible tools to be available in the host. The CapCut bridge currently creates new drafts only and has not been live-tested against every version.
 
-Captions (`subtitles`) render with Pillow and ffmpeg and bundle the OFL-licensed Inter font. `full-edit` builds graphics with the Video Manifest template bank, `graphics-remix`, HyperFrames or Remotion, and composites them with ffmpeg; it does not place overlays in CapCut. `faceless-video` needs an image generator the host can use and, for the built-in voiceover, `INWORLD_API_KEY`. `graphics-remix` needs yt-dlp, uv and Node.js (HyperFrames). `yt-description` needs yt-dlp.
+Captions (in `full-edit`) render with Pillow and ffmpeg and bundle the OFL-licensed Inter font. `full-edit` builds graphics with the Video Manifest template bank, `graphics-remix`, HyperFrames or Remotion, and composites them with ffmpeg; it does not place overlays in CapCut. `faceless-video` needs an image generator the host can use and, for the built-in voiceover, `INWORLD_API_KEY`. `graphics-remix` needs yt-dlp, uv and Node.js (HyperFrames). `yt-description` needs yt-dlp.
+
+`premiere-pro` installs the [Premiere Pro Bridge](https://github.com/matt-j-penny/premiere-pro-bridge) (Node.js 20.19 or later, Premiere Pro 2020 or later). `davinci-resolve` installs the open-source [davinci-resolve-mcp](https://github.com/samuelgursky/davinci-resolve-mcp) server at a pinned version (Python 3 and git) and works best with Resolve Studio. Both work with any MCP client. `eye-contact` needs `uv` and ffmpeg, runs on your computer, and downloads MediaPipe and its face model (Apache 2.0) on first use. `quality-control` needs ffmpeg, and a Deepgram key for its speech checks.
 
 `rotoscope` needs ffmpeg and PyTorch, and downloads the GPL-3.0 RobustVideoMatting model on first use. Face tracking uses OpenCV and the bundled YuNet model. Camera/screen analysis optionally uses MediaPipe and a separately supplied Face Landmarker model; head orientation alone cannot reliably establish eye gaze.

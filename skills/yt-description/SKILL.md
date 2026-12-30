@@ -55,7 +55,7 @@ The pulled skeleton always wins. A typical shape, only so you know what kind of 
 
 ## Step 2: Transcribe the final export
 
-The description describes what the creator said, not what the plan was, and chapters must line up with the file that ships, not an editing timeline. So transcribe the **final export** with `transcribe` (word-level, Deepgram by default) into `final-transcript.json` in the working folder. That one transcript gives both the words and the times.
+The description describes what the creator said, not what the plan was, and chapters must line up with the file that ships, not an editing timeline. So transcribe the **final export** with `rough-cut`'s transcription steps (word-level, Deepgram by default) into `final-transcript.json` in the working folder. That one transcript gives both the words and the times.
 
 If there's no export, use the saved script instead (Content OS `script_idea`, or the script file in the idea folder). That's the plan, not what was said: keep claims general enough to survive the difference, and say in the handoff that the copy came from the script.
 

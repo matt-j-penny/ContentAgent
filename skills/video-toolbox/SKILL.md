@@ -29,17 +29,16 @@ Follow the chosen repo's own instructions for structure and rendering, with the 
 
 | Job | Skill |
 |---|---|
-| Transcribe with word timings | `transcribe` |
-| Cut silences and bad takes | `rough-cut` |
-| Even out the voice | `level-audio` |
-| Raw footage to finished edit | `full-edit` |
+| Transcribe with word timings, cut silences and bad takes | `rough-cut` |
+| Even out the voice, mix in supplied music and sound effects | `audio-design` |
+| Raw footage to finished edit, or captions on a video | `full-edit` |
 | Add cutaways | `b-roll` |
 | Review graphics before building them | `storyboard` |
 | Study, recreate or match the graphics in another video | `graphics-remix` |
 | Edit a screen recording and webcam together | `screen-recording` |
 | Put text or graphics behind the speaker | `rotoscope` |
-| Captions | `subtitles` |
-| Mix in supplied music and sound effects | `audio-design` |
+| Make the speaker look into the camera | `eye-contact` |
+| Check a finished video before publishing | `quality-control` |
 | Topic to faceless video | `faceless-video` |
 
 ## Quick pick

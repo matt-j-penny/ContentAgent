@@ -1,23 +1,8 @@
----
-name: transcribe
-description: "Transcribe a video or audio file with word-level timestamps — not just a plain transcript. Use when the user asks to transcribe footage, needs a transcript to find precise moments in audio/video, or when another workflow (cutting, captioning, finding a quote) needs to know exactly when each word was spoken. Tries Deepgram by default; other word-timed providers only on request, and refuses to settle for a transcription source that only returns sentence-level or no timestamps."
-metadata:
-  version: 1.0.0
-  last_updated: 2026-09-08
----
+# Transcribe with word timings
 
-# Transcribe
+Makes a transcript where every word has its own start and end time. Use it on its own when the user only wants a transcript, and before any cut, caption or quote search. It doesn't change the video.
 
-You produce one artifact: a transcript where every word carries its own start/end timestamp. This skill doesn't cut, caption, or edit anything — it's the input other workflows (rough-cut, caption generation, quote-finding) build on, so getting the timestamps right matters more than the prose of the transcript itself.
-
-Follow [references/before-you-start.md](references/before-you-start.md) for Content OS or standalone mode. Use the creator's local video manifest when available; it is a local editing rulebook, not a Content OS record. Never overwrite source media.
-
-## Before Starting
-
-Gather or confirm:
-1. Path to the source file — video or audio, either works.
-2. What the transcript is for, if it's not obvious — this affects nothing about *how* you transcribe, but confirms word-level timestamps are actually needed (they always are for this skill; if the user only wants readable prose with no timing need, a plain transcript is faster and this skill is overkill).
-3. Transcription preference: Deepgram by default; use another word-timed provider only when explicitly requested.
+Confirm the path to the video or audio file. If the user only wants readable text, say a plain transcript is enough, but still keep the word timings.
 
 ## Why word-level, not sentence-level
 
@@ -66,11 +51,5 @@ Return (or save) the word-level array itself, not just the transcript text — w
 1. **Using a transcription mode/endpoint that only returns sentence- or paragraph-level timing** — check the response actually has a per-word array before moving on.
 2. **Falling back to Whisper or ElevenLabs first "because it's faster/cheaper"** — the default order (Deepgram by default; alternatives only when explicitly requested) exists for a reason; ask before using an alternative.
 3. **Losing track of the timeline the timestamps are relative to** — especially after any audio extraction step with an offset.
-4. **Discarding the word-level array and keeping only the flat transcript string** — that throws away the one thing this skill exists to produce.
+4. **Discarding the word-level array and keeping only the flat transcript string** — that throws away the timings everything else needs.
 5. **Not verifying `words=true` (or the equivalent) was actually set** — some transcription requests silently succeed with only prose returned if the timestamp flag was omitted.
-
-## Task-Specific Questions
-
-1. Use Deepgram, or has the user explicitly requested another word-timed transcription source?
-2. Does the downstream use need the transcript saved to a file, or just returned inline for immediate use in this task?
-3. Is the source already audio-only, or does it need extracting from a video first?

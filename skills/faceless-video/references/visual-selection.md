@@ -48,7 +48,7 @@ Cut **on** the anchor word (its start time), so the image lands as the word is s
 - One clear subject, one clear composition. "Close-up of a Roman soldier's bronze helmet on a wooden table, side light".
 - Say the framing: wide / medium / close-up / overhead / detail.
 - Must be literally what's being said at that moment, specific to the topic. Never generic stock imagery ("a person thinking", "abstract technology background").
-- No text, logos, captions, or UI inside the image. Captions are added afterwards by `subtitles`.
+- No text, logos, captions, or UI inside the image. Captions are added afterwards.
 - Keep people's identities generic unless the topic is a real, famous historical figure.
 - Leave the lower third of the frame visually quiet (sky, floor, shadow) where the caption sits.
 

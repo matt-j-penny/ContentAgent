@@ -1,11 +1,25 @@
 ---
 name: audio-design
-description: Select and mix supplied music and timed sound effects into a video, with music ducked under dialogue. Use when the user asks for background music, sound effects, or a dialogue-friendly audio mix.
+description: "Fix and mix a video's sound: even out a voice that goes up and down, bring the whole video to the right loudness, and add supplied music and timed sound effects with the music lowered under speech. Use when the user says the volume is uneven, too quiet or too loud, asks to level or normalize the audio, or wants background music, sound effects or a clean mix added to a video."
+metadata:
+  version: 2.0.0
+  last_updated: 2026-12-30
 ---
 
 # Audio design
 
-Follow [references/before-you-start.md](references/before-you-start.md) to choose Content OS or standalone mode. If a local video manifest exists, resolve the relevant profile and use its music, SFX, pacing and audio preferences. Ask for the actual video and music or sound-effect files when they aren't available. Only use assets the user has supplied or can legitimately use; retain source and licence/attribution details. Use a connected provider only when available and appropriate. Do not claim a bundled music library or generate assets silently.
+Follow [references/before-you-start.md](references/before-you-start.md) to choose Content OS or standalone mode. If a local Video Manifest exists, resolve the relevant profile and use its `audio`, music, SFX and pacing preferences. Never overwrite the source file.
+
+Work out which job the user needs. Do only that one, unless they ask for the sound to be finished; then do both, in this order.
+
+1. **Level the voice**: some parts are louder than others, or the whole video is too quiet or loud. Follow [references/level-voice.md](references/level-voice.md).
+2. **Add music and sound effects**: follow the steps below. Level the voice first if it's uneven, because the music is lowered by listening to it.
+
+After adding music, measure the finished file again (step 1 of the levelling guide). If its loudness has moved off the target, apply one constant gain, not `speechnorm`, which would lift the music in every pause.
+
+# Music and sound effects
+
+Ask for the actual music or sound-effect files when they aren't available. Only use assets the user has supplied or can legitimately use; retain source and licence/attribution details. Use a connected provider only when available and appropriate. Do not claim a bundled music library or generate assets silently.
 
 ## Plan
 
