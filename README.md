@@ -102,6 +102,7 @@ Restart your app, then say **"run ContentAgent setup"**. It checks your connecti
 | `short-clip` | Reframe a selected interval as a vertical clip |
 | `face-tracking` | Find face positions for a face-following crop |
 | `gaze-analysis` | Propose camera/screen layouts from corroborated cues |
+| `rotoscope` | Cut the speaker out so text and graphics can sit behind them |
 | `programmatic-short` | Assemble a vertical image-and-narration video |
 | `faceless-video` | One topic to a finished faceless video: script, voiceover, AI images, Ken Burns and captions |
 | `3d-video` | Render an editable 3D object turntable in Blender |
@@ -125,4 +126,4 @@ Video creation dependencies vary by skill. Local clips, B-roll, audio mixes and 
 
 Captions (`subtitles`) render with Pillow and ffmpeg and bundle the OFL-licensed Inter font. `full-edit` builds graphics with the Video Manifest template bank, `mograph-remix`, HyperFrames or Remotion, and composites them with ffmpeg; it does not place overlays in CapCut. `faceless-video` needs an image generator the host can use and, for the built-in voiceover, `INWORLD_API_KEY`. `mograph-remix` needs yt-dlp, uv and Node.js (HyperFrames). `yt-description` needs yt-dlp.
 
-Face tracking uses OpenCV and the bundled YuNet model. Camera/screen analysis optionally uses MediaPipe and a separately supplied Face Landmarker model; head orientation alone cannot reliably establish eye gaze.
+`rotoscope` needs ffmpeg and PyTorch, and downloads the GPL-3.0 RobustVideoMatting model on first use. Face tracking uses OpenCV and the bundled YuNet model. Camera/screen analysis optionally uses MediaPipe and a separately supplied Face Landmarker model; head orientation alone cannot reliably establish eye gaze.
