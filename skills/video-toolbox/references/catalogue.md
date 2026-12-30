@@ -58,7 +58,7 @@ Use when: text or graphics go behind the speaker. Use the `rotoscope` skill, whi
 
 **gaze-correction-cam** — github.com/WangWilly/gaze-correction-cam · BSD-3 · Python
 Best at: moving a speaker's eyes so they look at the camera, locally.
-Use when: the user read from a script. It is built for a live webcam, so recorded video needs a small script around it. Test five seconds first.
+Use when: the user wants it live, on a call or stream. It is built for a live webcam. For recorded video, use ContentAgent's `eye-contact`.
 
 ### Motion graphics and animation
 

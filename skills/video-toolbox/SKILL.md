@@ -55,9 +55,9 @@ Follow the chosen repo's own instructions for structure and rendering, with the 
 | Smooth slow motion | RIFE | ffmpeg `minterpolate` |
 | Upscale old or low-quality footage | Real-ESRGAN | |
 | Record a screen demo | OpenScreen | OBS Studio |
-| Fix eye contact | gaze-correction-cam | |
+| Fix eye contact | `eye-contact` skill | gaze-correction-cam (live webcam) |
 | Download reference footage | yt-dlp | |
-| Edit in DaVinci Resolve | `editor-connection` skill | video-editor-skills (non-commercial) |
+| Edit in DaVinci Resolve | `davinci-resolve` skill | video-editor-skills (non-commercial) |
 | Fix subtitle timing by hand | Subtitle Edit | |
 | **Motion graphics** | | |
 | Titles, stats, cards, overlays | HyperFrames | Remotion |
