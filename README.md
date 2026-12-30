@@ -93,7 +93,7 @@ Restart your app, then say **"run ContentAgent setup"**. It checks your connecti
 | `youtube-editing-style` | Analyse the editing style of a long-form or short video |
 | `rough-cut` | Transcribe with word timings, and cut out silences and bad takes |
 | `full-edit` | Raw footage to finished video: rough cut, levelled audio, motion graphics, zooms and captions |
-| `capcut-editor` | Create a new editable CapCut rough-cut draft on macOS |
+| `capcut-editor` | Connect to CapCut: rough-cut drafts, graphics, text, audio, zooms and export |
 | `audio-design` | Even out the voice, and mix in your music and sound effects |
 | `b-roll` | Find free stock footage, then insert it or your own clips over your video |
 | `short-clip` | Reframe a selected interval as a vertical clip |
@@ -118,11 +118,11 @@ Carousel rendering needs Node.js, Playwright and its Chromium browser; video sli
 
 Video-manifest and editing workflows use local files. Video analysis and rough cutting need ffmpeg; video transcription uses Deepgram by default. The manifest can be used without a video or API key through an interview. See each skill for supported inputs and dependencies.
 
-The CapCut integration creates new single-source drafts only. It requires macOS and CapCut; close CapCut before draft creation. Its draft format has not yet been verified against every CapCut version.
+`capcut-editor` needs `uv`, ffmpeg and the CapCut desktop app. It writes draft files while CapCut is closed (macOS; Windows is untested) and can drive the open editor on macOS. It was validated on CapCut 8.9.0, so run its `doctor` check on other versions.
 
-Free stock search in `b-roll` needs a free API key from Pixabay, Pexels or Unsplash. Video creation dependencies vary by skill. Local clips, B-roll, audio mixes and faceless videos need ffmpeg. Screen recording, AI generation and third-party editors require compatible tools to be available in the host. The CapCut bridge currently creates new drafts only and has not been live-tested against every version.
+Free stock search in `b-roll` needs a free API key from Pixabay, Pexels or Unsplash. Video creation dependencies vary by skill. Local clips, B-roll, audio mixes and faceless videos need ffmpeg. Screen recording, AI generation and third-party editors require compatible tools to be available in the host.
 
-Captions (in `full-edit`) render with Pillow and ffmpeg and bundle the OFL-licensed Inter font. `full-edit` builds graphics with the Video Manifest template bank, `graphics-remix`, HyperFrames or Remotion, and composites them with ffmpeg; it does not place overlays in CapCut. `faceless-video` needs an image generator the host can use and, for the built-in voiceover, `INWORLD_API_KEY`. `graphics-remix` needs yt-dlp, uv and Node.js (HyperFrames). `yt-description` needs yt-dlp.
+Captions (in `full-edit`) render with Pillow and ffmpeg and bundle the OFL-licensed Inter font. `full-edit` builds graphics with the Video Manifest template bank, `graphics-remix`, HyperFrames or Remotion, and composites them with ffmpeg, or hands them to your connected editor. `faceless-video` needs an image generator the host can use and, for the built-in voiceover, `INWORLD_API_KEY`. `graphics-remix` needs yt-dlp, uv and Node.js (HyperFrames). `yt-description` needs yt-dlp.
 
 `premiere-pro` installs the [Premiere Pro Bridge](https://github.com/matt-j-penny/premiere-pro-bridge) (Node.js 20.19 or later, Premiere Pro 2020 or later). `davinci-resolve` installs the open-source [davinci-resolve-mcp](https://github.com/samuelgursky/davinci-resolve-mcp) server at a pinned version (Python 3 and git) and works best with Resolve Studio. Both work with any MCP client. `eye-contact` needs `uv` and ffmpeg, runs on your computer, and downloads MediaPipe and its face model (Apache 2.0) on first use. `quality-control` needs ffmpeg, and a Deepgram key for its speech checks.
 

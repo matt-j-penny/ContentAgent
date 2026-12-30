@@ -76,7 +76,7 @@ Snap the cut to the start of that local silence, not the raw transcript timestam
 
 Combine every refined range from step 4 into a single sorted list of cuts, invert it into keep-ranges, and cut once — don't cut silence in one pass and bad takes in another.
 
-- **CapCut:** if `capcut-editor` is installed and the user wants a new editable draft, use its validated keep-list workflow. It supports one source video and requires CapCut to be closed for draft creation.
+- **CapCut:** `capcut-editor` turns the keep-list into a new editable draft (one source video; CapCut must be closed while it writes).
 - **Premiere Pro:** `premiere-pro` builds a sequence from the source and removes the cut ranges, working backwards from the end.
 - **DaVinci Resolve:** `davinci-resolve` sets up a project at the source frame rate and lays the keep ranges on a new timeline.
 - **Another connected editor:** use its supported tools to place cuts at the keep-list boundaries.

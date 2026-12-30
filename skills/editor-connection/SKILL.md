@@ -9,7 +9,7 @@ Follow [references/before-you-start.md](references/before-you-start.md) to choos
 
 ## Discover the actual connection
 
-- **CapCut:** `capcut-editor`, when installed on macOS, can validate a keep-list and create a new single-source rough-cut draft. That integration does not yet edit existing drafts or export.
+- **CapCut:** `capcut-editor` creates drafts from a keep-list and adds graphics, text, audio, zooms and keyframes to existing drafts while CapCut is closed (macOS; Windows untested). On macOS it can also drive the open editor: seek, split, trim and export. It needs an agent that can run shell commands.
 - **Matt's Recordly:** `screen-recording` can use its optional installed CLI after checking the live app's capabilities. Do not assume other Recordly builds have the same CLI.
 - **Premiere Pro:** `premiere-pro` installs the connection and covers cuts, captions, graphics, zooms, markers and export.
 - **DaVinci Resolve:** `davinci-resolve` installs the connection and covers projects, timelines, graphics, captions, markers and renders.

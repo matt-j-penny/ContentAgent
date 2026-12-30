@@ -45,7 +45,7 @@ Make a new folder next to the source, for example `<source name> edit/`, and kee
 ## Phase 1: Rough cut
 
 1. Transcribe the raw source with `rough-cut`'s transcription steps (word-level, Deepgram by default).
-2. `rough-cut` with the manifest's pacing or the chosen gap threshold: silences and bad takes out, one combined keep-list, cut once with ffmpeg into `cut.mp4`. If the user wants to finish in Premiere Pro or DaVinci Resolve, build the cut there from the same keep-list with `premiere-pro` or `davinci-resolve` (see **Finishing in an editor** below). If they also want an editable CapCut draft of the cut, `capcut-editor` can create one; the graphics below still go into the rendered file, because the CapCut integration doesn't place overlays yet.
+2. `rough-cut` with the manifest's pacing or the chosen gap threshold: silences and bad takes out, one combined keep-list, cut once with ffmpeg into `cut.mp4`. If the user wants to finish in CapCut, Premiere Pro or DaVinci Resolve, build the cut there from the same keep-list with `capcut-editor`, `premiere-pro` or `davinci-resolve` (see **Finishing in an editor** below).
 3. Measure the cut with step 1 of `audio-design`'s voice levelling. If its loudness range or level is off the manifest's `audio.dialogue` target, level it into `cut-leveled.mp4` and use that from here on.
 4. Transcribe the cut again. Every timestamp from here on is on the edited timeline.
 
@@ -113,7 +113,7 @@ Zooms ease in and out over `ramp` seconds (default 0.25) and must not overlap. G
 
 ### Finishing in an editor
 
-When the user edits in Premiere Pro or DaVinci Resolve, skip `composite.py` and place the same pieces in their timeline with `premiere-pro` or `davinci-resolve`: each rendered graphic at its `at` time on a track above the footage, each zoom as scale and position keyframes at the face centre, and captions as an SRT or a transparent caption track. Add to the timeline rather than rebuilding it, and read it back after each batch. Phase 4 then runs on the editor's export.
+When the user edits in CapCut, Premiere Pro or DaVinci Resolve, skip `composite.py` and place the same pieces in their timeline with `capcut-editor`, `premiere-pro` or `davinci-resolve`: each rendered graphic at its `at` time on a track above the footage, each zoom as scale and position keyframes at the face centre, and captions as an SRT or a transparent caption track. Add to the timeline rather than rebuilding it, and read it back after each batch. Phase 4 then runs on the editor's export.
 
 ### Captions and sound
 

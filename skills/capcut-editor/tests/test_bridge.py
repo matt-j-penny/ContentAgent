@@ -30,4 +30,29 @@ with tempfile.TemporaryDirectory() as tmp:
   except SystemExit:pass
   else:raise AssertionError('open app accepted')
  assert not (b.DRAFT_ROOT/'Other draft').exists()
- print('Validation, synthetic draft, registry update and open-app protection passed')
+ b.BACKUPS=root/'backups';d=b.DRAFT_ROOT/'Test draft';(d/'Timelines'/'a').mkdir(parents=True);(d/'Timelines'/'a'/'x.json').write_text('native');before=(d/b.DRAFT_FILE).read_text()
+ with patch.object(b,'app_pid',return_value=123), patch.object(b,'CLOSE_OK',False):
+  try:b.set_transform('Test draft','main',0,scale=0.5)
+  except SystemExit:pass
+  else:raise AssertionError('edit while CapCut open accepted')
+ assert (d/b.DRAFT_FILE).read_text()==before and not b.BACKUPS.exists()
+ with patch.object(b,'app_pid',return_value=None), patch.object(b,'quit_app'):
+  b.set_transform('Test draft','main',0,scale=0.5)
+ seg=json.loads((d/b.DRAFT_FILE).read_text())['tracks'][0]['segments'][0];assert seg['clip']['scale']=={'x':0.5,'y':0.5}
+ saved=list((b.BACKUPS/'Test draft').iterdir());assert len(saved)==1 and (saved[0]/b.DRAFT_FILE).read_text()==before and (saved[0]/'Timelines/a/x.json').read_text()=='native' and not (d/'Timelines').exists()
+ for t in 'ab':(d/'Timelines'/t).mkdir(parents=True)
+ now=(d/b.DRAFT_FILE).read_text()
+ with patch.object(b,'app_pid',return_value=None), patch.object(b,'quit_app'):
+  try:b.set_transform('Test draft','main',0,scale=0.9)
+  except SystemExit:pass
+  else:raise AssertionError('edit that would drop a second timeline accepted')
+ assert (d/b.DRAFT_FILE).read_text()==now and len(list((d/'Timelines').iterdir()))==2
+ print('Validation, synthetic draft, registry update, open-app protection, draft backup and multi-timeline protection passed')
+with tempfile.TemporaryDirectory() as tmp:
+ root=Path(tmp);(root/'projects/demo/assets').mkdir(parents=True);(root/'projects/demo/assets/hook.mov').write_bytes(b'x')
+ (root/'projects/demo/graphics-plan.json').write_text(json.dumps({'graphics':[{'id':'hook','start':0.0},{'id':'not-rendered','t':3}]}))
+ os.environ['CONTENTAGENT_PROJECT_ROOT']=str(root);d={'materials':{'videos':[]},'tracks':[]}
+ with patch.object(b,'edit_draft',lambda name,mutate:mutate(d,root)), patch.object(b,'local_media',lambda f,p:p), patch.object(b,'probe',lambda p:(320,240,2000000,False)), patch.object(b,'segment_extras',lambda m:[]):
+  b.cmd_graphics('Test draft','demo')
+ assert [s['target_timerange']['start'] for t in d['tracks'] for s in t['segments']]==[0]
+ print('Graphics plan is read from the project folder and includes a graphic at 0:00')
