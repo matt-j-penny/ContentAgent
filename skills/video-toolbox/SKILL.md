@@ -1,21 +1,29 @@
 ---
-name: video-tool-finder
-description: Pick the right open-source tool, library or agent skill for a video job before building it, from a catalogue of about 80 GitHub repos for editing, motion graphics, 3D, voice, music and captions, with what each is best at, its licence and how to install it. Use when the user asks which tool or repo to use, what's best for a job, whether there's a free or open-source option, or describes an effect no installed skill covers.
+name: video-toolbox
+description: Pick the best open-source repo, tool or skill for a video job from a catalogue of about 80, install it if needed, and make the result in the creator's style. Use when the user describes a motion graphic, animation, title, 3D shot, effect or explainer without saying which tool to use, asks which tool or repo is best for a video, voice, music or caption job, or wants a free or open-source option.
 ---
 
-# Video tool finder
+# Video toolbox
 
-Follow [references/before-you-start.md](references/before-you-start.md) to choose Content OS or standalone mode. If a local video manifest exists, its style beats any tool's default look.
+Follow [references/before-you-start.md](references/before-you-start.md) to choose Content OS or standalone mode. If a local video manifest exists, resolve the matching profile and use its style, colours, fonts and placement rules. The manifest beats any repo's default look.
+
+If the user only asked which tool to use, stop after **Choose**. If they asked for the graphic or the finished result, carry on through **Install** and **Make**.
 
 ## Choose
 
-1. **Name the job in one line**: what goes in, what comes out, and the look.
-2. **Check ContentAgent first** (table below). If a skill already does the job, use it and say so.
+1. **Name the job in one line**: what goes in, what comes out, the look, length and shape. For a graphic, say whether it fills the screen or sits over footage, which needs a transparent background.
+2. **Check ContentAgent first** (table below). If a skill already does the job, use it.
 3. **Check what's installed**: the session's skills, connected MCP servers, and command-line tools.
 4. **Find candidates** in the quick table, then read their entries in [references/catalogue.md](references/catalogue.md).
-5. **Recommend one to three tools**, each with one line on why, what it costs and any licence limit. Name the runner-up. Say so if plain ffmpeg or an installed skill is enough.
-6. **Install only the chosen tool, with the user's go-ahead**, from the repo listed. Read its install script before running it. If the catalogue is more than a month old, check the repo still exists and hasn't been archived.
-7. **Make it**: follow that tool's own instructions, render one key frame, look at it, then render the rest.
+5. **Pick one**, plus a partner only when the job needs both, such as a Three.js scene with React Postprocessing, or any animation timed to music with librosa. Tell the user the pick and why in a line or two, any cost or licence limit, and the runner-up. If nothing fits, use HyperFrames for graphics and ffmpeg for editing.
+
+## Install
+
+Install only the chosen tool, only with the user's go-ahead, and only from the repo listed. Read its install script before running it. Install a repo's skill the way its README says; add a library to a fresh project. If the catalogue is more than a month old, check the repo still exists and hasn't been archived.
+
+## Make
+
+Follow the chosen repo's own instructions for structure and rendering, with the manifest's style on top. Render one key frame first and look at it before rendering the rest. Use a transparent background when the graphic goes over footage. Watch the result, fix what's wrong, then report the file path, the repo used and anything you couldn't match.
 
 ## Already in ContentAgent
 
@@ -57,6 +65,7 @@ Follow [references/before-you-start.md](references/before-you-start.md) to choos
 | Pick a film style | lemo-opuscar | mg-styles-15, animate |
 | Fine-art or painted look | huashu-art-motion | lemo-opuscar |
 | Doodle or hand-drawn look | anidoodle | animate |
+| Isometric explainer | lemo-opuscar | mg-styles-15, animate |
 | Cartoon character | ClaudeAnimationBase | OpenToonz (by hand) |
 | Make a character talk | Rhubarb Lip Sync | |
 | Pixel art | pixelfx | |
@@ -104,4 +113,4 @@ Follow [references/before-you-start.md](references/before-you-start.md) to choos
 
 ## Learn
 
-When the user mentions a new repo or gives feedback on a pick, offer to add it to the catalogue in the same format.
+When the user gives feedback on a result, keep one line per point in `toolbox-notes.md` next to the video manifest (or in the project folder without one): the repo, what worked and what didn't. Read it before every pick. Record new repos the user mentions there too, in the catalogue's format. Don't edit the catalogue itself, because updates replace it.

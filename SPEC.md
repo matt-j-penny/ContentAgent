@@ -174,7 +174,7 @@ Additional production skills render source-preserving B-roll and short clips, mi
 
 `instagram-research` studies public competitor posts and can rank user-supplied post data by creator/format median with sample-size safeguards. Data collection requires an available source; the skill never changes a feed automatically.
 
-`video-tool-finder` recommends open-source tools from a bundled, dated catalogue, preferring ContentAgent's own skills. It installs nothing without the user's go-ahead.
+`video-toolbox` picks an open-source tool from a bundled, dated catalogue, preferring ContentAgent's own skills, then uses it to make the result in the creator's style. It installs nothing without the user's go-ahead.
 
 `rotoscope` runs RobustVideoMatting locally to write a person matte and a transparent foreground clip, and can composite a graphic between the person and the background. RobustVideoMatting is GPL-3.0 and is downloaded on first use, not bundled.
 
