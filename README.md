@@ -103,11 +103,9 @@ Restart your app, then say **"run ContentAgent setup"**. It checks your connecti
 | `face-tracking` | Find face positions for a face-following crop |
 | `gaze-analysis` | Propose camera/screen layouts from corroborated cues |
 | `rotoscope` | Cut the speaker out so text and graphics can sit behind them |
-| `programmatic-short` | Assemble a vertical image-and-narration video |
 | `faceless-video` | One topic to a finished faceless video: script, voiceover, AI images, Ken Burns and captions |
 | `graphics-remix` | Study or recreate the motion graphics in any video, save them as templates, or edit your footage in that style |
 | `screen-recording` | Plan, capture or edit a screen-share with available tools |
-| `ai-media` | Generate visual assets with an available image or video provider |
 | `editor-connection` | Discover and use available video-editor connections |
 | `video-toolbox` | Describe a graphic or video job; it picks the best of about 80 free tools and makes it in your style |
 
@@ -121,7 +119,7 @@ Video-manifest and editing workflows use local files. Video analysis and rough c
 
 The CapCut integration creates new single-source drafts only. It requires macOS and CapCut; close CapCut before draft creation. Its draft format has not yet been verified against every CapCut version.
 
-Video creation dependencies vary by skill. Local clips, B-roll, audio mixes and image-based shorts need ffmpeg. Screen recording, AI generation and third-party editors require compatible tools to be available in the host. The CapCut bridge currently creates new drafts only and has not been live-tested against every version.
+Video creation dependencies vary by skill. Local clips, B-roll, audio mixes and faceless videos need ffmpeg. Screen recording, AI generation and third-party editors require compatible tools to be available in the host. The CapCut bridge currently creates new drafts only and has not been live-tested against every version.
 
 Captions (`subtitles`) render with Pillow and ffmpeg and bundle the OFL-licensed Inter font. `full-edit` builds graphics with the Video Manifest template bank, `graphics-remix`, HyperFrames or Remotion, and composites them with ffmpeg; it does not place overlays in CapCut. `faceless-video` needs an image generator the host can use and, for the built-in voiceover, `INWORLD_API_KEY`. `graphics-remix` needs yt-dlp, uv and Node.js (HyperFrames). `yt-description` needs yt-dlp.
 

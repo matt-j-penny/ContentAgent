@@ -19,7 +19,7 @@ Follow [references/before-you-start.md](references/before-you-start.md) for Cont
 
 ## Requirements
 
-ffmpeg and ffprobe, Python 3 and Pillow (for captions), `DEEPGRAM_API_KEY`, an image generator the host can use (see `ai-media`), and a voice: `INWORLD_API_KEY` for the built-in Inworld voiceover, another text-to-speech tool the host has, or the creator's own recording. For `visuals: video`, an image-to-video generator too. Check these once at the start. If something is missing, say what and stop; never ask for keys in chat.
+ffmpeg and ffprobe, Python 3 and Pillow (for captions), `DEEPGRAM_API_KEY`, an image generator the host can use (or the user's own images), and a voice: `INWORLD_API_KEY` for the built-in Inworld voiceover, another text-to-speech tool the host has, or the creator's own recording. For `visuals: video`, an image-to-video generator too. Check these once at the start. If something is missing, say what and stop; never ask for keys in chat.
 
 ## Settings
 
@@ -88,7 +88,9 @@ It checks every shot starts on a real word, the spacing fits `cut_speed`, and ev
 
 Image style comes from, in order: `image-style.md` in the job folder, `contentagent/faceless-video/image-style.md`, or the default in [references/style-guide.md](references/style-guide.md). A brand or Video Manifest can inform a custom one.
 
-Generate the images one shot at a time, in order, with `ai-media` or the host's image tool, at the job's aspect ratio. Each prompt is the shot's `prompt` plus the style's Prompt block. From the second shot on, pass the previous image as a style reference when the tool supports references, adding: "Match the visual style, palette and rendering of the reference image; new subject." Save each as `images/NN.png` (`00`, `01`, …). Sequential on purpose: each image holds the style of the one before. In `video` mode, also animate each image with an image-to-video tool using the shot's `motion` (or its prompt) and save `clips/NN.mp4`, at least as long as the shot.
+If the user supplied images, save them as `images/NN.png` in shot order, one per shot, and generate only the missing ones. Tell the user what generating will cost first when the tool charges.
+
+Generate the images one shot at a time, in order, with the host's image tool, at the job's aspect ratio. Each prompt is the shot's `prompt` plus the style's Prompt block. From the second shot on, pass the previous image as a style reference when the tool supports references, adding: "Match the visual style, palette and rendering of the reference image; new subject." Save each as `images/NN.png` (`00`, `01`, …). Sequential on purpose: each image holds the style of the one before. In `video` mode, also animate each image with an image-to-video tool using the shot's `motion` (or its prompt) and save `clips/NN.mp4`, at least as long as the shot.
 
 Then **look at every image**. Regenerate any that are off-style, off-topic, contain text, or repeat the previous shot.
 

@@ -164,7 +164,7 @@ Follow `knowledge/standalone.md` after the user declines the Content OS connecti
 
 `b-roll` plans and renders full-frame cutaways from user-supplied video clips while preserving original audio. It does not claim a stock-footage library, AI generation or an editable editor timeline.
 
-Additional production skills render source-preserving B-roll and short clips, mix supplied music and sound effects, and assemble image-based shorts. Screen-recording, AI-media and editor-connection discover compatible host tools; their presence alone does not establish a working provider or editor integration.
+Additional production skills render source-preserving B-roll and short clips, and mix supplied music and sound effects. Screen-recording and editor-connection discover compatible host tools; their presence alone does not establish a working provider or editor integration.
 
 `full-edit` runs a whole edit from raw footage: `rough-cut`, `level-audio`, a beat plan, graphics built from the Video Manifest template bank or a motion tool, face-centred punch-in zooms and graphic overlays composited with ffmpeg (`composite.py`), `subtitles`, and a contact-sheet check for static stretches. It renders a new file and never edits an existing editor timeline. `level-audio` measures loudness range and true peak with ffmpeg and evens speech with `speechnorm` before a linear `loudnorm` pass. `subtitles` turns a word-timed transcript into an SRT or burned-in word-highlighted captions styled from the manifest's `captions` and `brand`.
 
