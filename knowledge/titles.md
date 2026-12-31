@@ -1,6 +1,6 @@
 # What makes a good title
 
-Read by `titles` and `packager`. The title and thumbnail are one unit: the thumbnail grabs the eye, the title closes the click. Neither should repeat the other.
+Read by `youtube-titles`. The title and thumbnail are one unit: the thumbnail grabs the eye, the title closes the click. Neither should repeat the other.
 
 ## The job
 
@@ -68,6 +68,8 @@ The Vault (`list_vault_titles`) holds many more proven titles; read it before wr
 Also check: under 60 characters, hook in the first five words. Rank by total; break ties with Desire.
 
 ## Instagram and Shorts
+
+`script-writer` writes the hook text and caption lines; `youtube-titles` writes Shorts titles.
 
 Short-form "titles" are the on-screen hook text and the caption's first line:
 - **On-screen hook text:** 3-8 words, readable in under a second, matches or sharpens the spoken hook. Uses the hook patterns in `hooks.md`.

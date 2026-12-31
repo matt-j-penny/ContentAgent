@@ -35,7 +35,7 @@ Follow the chosen repo's own instructions for structure and rendering, with the 
 | Add cutaways | `b-roll` |
 | Review graphics before building them | `storyboard` |
 | Study, recreate or match the graphics in another video | `graphics-remix` |
-| Edit a screen recording and webcam together | `screen-recording` |
+| Edit a screen recording and webcam together | `tutorial-editor` |
 | Put text or graphics behind the speaker | `rotoscope` |
 | Make the speaker look into the camera | `eye-contact` |
 | Check a finished video before publishing | `quality-control` |

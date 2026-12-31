@@ -31,8 +31,8 @@ Any AI app on the user's own machine that supports skills and MCP: Claude Deskto
 ## Data rules
 
 - **Stored in Content OS:** About You profile, style profile, content ideas and their board position, finished scripts, packaging (titles and thumbnails).
-- **Kept local and thrown away after use (ephemeral):** research notes, competitor scans, outlines, drafts and analysis working data. When the host tool has file access these go in a local `contentagent-work/` folder that is safe to delete; otherwise they stay in the conversation.
-- Only the finished script is saved to a content idea. Research and outlines are never written to Content OS.
+- **Kept local and thrown away after use (ephemeral):** research notes, competitor scans, drafts and analysis working data. When the host tool has file access these go in a local `contentagent-work/` folder that is safe to delete; otherwise they stay in the conversation.
+- Approved outlines and finished scripts are saved to the content idea. Research is saved only when the user asks.
 
 ## Shared context
 
@@ -44,6 +44,8 @@ In connected mode, skills load two records from Content OS; in standalone mode t
 2. **Style profile:** voice, tone, vocabulary, sentence rhythm, hooks they use, phrases to avoid, formatting habits. If it's missing, writing skills offer to run `style` first, or continue with a neutral voice.
 
 ## Skills
+
+The README and guide list 16 core skills and 19 additional ones. All of them are installed.
 
 ### setup
 First-run onboarding.
@@ -58,18 +60,20 @@ Builds the content strategy and plan: what to post, when, and why, grounded in t
 - Creates, moves and reorders ideas on the Content OS boards directly.
 - Routes work to the other skills ("research this", "outline this", "package this").
 
-### researcher
-Researches topics, competitors and niche trends.
-- Topic ideas, competitor channels and accounts, outlier videos and posts, audience questions, facts and sources for a script.
-- Uses vidIQ when connected; otherwise web search and public YouTube/Instagram data.
-- Output is ephemeral. It can save a new idea to the board or a reference to Inspiration when the user asks.
+### yt-video-research
+Researches YouTube before a video is made.
+- Finds ideas and outliers, studies one topic in depth (videos, transcripts, public comments), checks whether an idea is worth making, and studies competitor channels.
+- Uses vidIQ when connected; otherwise public YouTube data and web search.
+- Saves research or a new idea only when the user asks.
 
-### outliner
-Turns a topic and research into a strong outline before any script is written.
-- Long form: hook/intro, promise, sections with beats, payoff, CTA.
-- Short form: hook, open loop, value beats, payoff, CTA.
-- Asks the user for their own stories, examples and opinions to include.
-- Can map the outline to Content OS storyboard sections and video segments.
+### instagram-research
+Studies public competitor posts and ranks them against each creator's normal. Needs a data source or a user-supplied export.
+
+### content-interview
+Turns an idea into an outline before any script is written.
+- Interviews the user for their own stories, examples and opinions. Suggests options when they only have a rough idea, and drafts straight away when the research is done.
+- Long form: intro, chapters, calls to action where the user wants them. Short form: hook, open loop, value beats, payoff.
+- Saves the approved outline under the idea's premise, and can map it to Content OS storyboard sections.
 
 ### carousel-generator
 Create reusable carousel templates, render slides and captions, and optionally make video slides from supplied clips. Supports connected and standalone workflows; rendering requires Node.js and Playwright, and video requires ffmpeg.
@@ -78,7 +82,7 @@ Create reusable carousel templates, render slides and captions, and optionally m
 Writes the script from an approved outline, in the user's style.
 - Long-form and short-form modes. Builds on the existing `shortform-script` and `youtube-intro` skills and the `script-check` agent.
 - Short-form hooks draw on the Vault's hooks (`list_vault_hooks`) as patterns.
-- Asks the user questions where the outline needs their input instead of inventing it.
+- Asks the user questions where the outline needs their input instead of inventing it, and checks facts against primary sources.
 - Saves the finished script to the content idea in Content OS.
 
 ### style
@@ -87,19 +91,13 @@ Builds and maintains the user's style profile.
 - Runs a short interview to fill gaps and confirm it.
 - Saves to Content OS; can be updated any time ("I never say 'guys'").
 
-### packager
-Plans the title and thumbnail together, since they have to work as a pair.
-- Reads the idea or script, generates several packaging concepts (title plus thumbnail idea), and ranks them.
-- Calls `titles` and `thumbnails` for each concept and saves the chosen options to the idea's packaging in Content OS.
+### youtube-titles
+Writes and scores YouTube titles, each with a thumbnail direction, since the two have to work as a pair.
+- Uses a knowledge file on what makes a good title, the Vault's proven titles (`list_vault_titles`) and the user's saved title inspiration.
+- Saves the chosen options to the idea's packaging. On-screen hooks and captions belong to `script-writer`.
 
-### titles
-Writes and scores titles.
-- Uses a knowledge file on what makes a good title (curiosity, clarity, specificity, length, title/thumbnail complementarity, niche patterns from vidIQ outliers).
-- Reads the Vault's proven titles (`list_vault_titles`) and hooks (`list_vault_hooks`) as patterns, plus the user's saved title inspiration.
-- YouTube titles and Instagram on-screen hooks/captions.
-
-### thumbnails
-Designs thumbnail concepts and, if image generation is connected, produces them.
+### youtube-thumbnails
+Designs YouTube thumbnail concepts that pair with the title and, if image generation is connected, produces them.
 - Uses a knowledge file on what makes a good thumbnail (one focal point, faces and emotion, contrast, minimal text, readable at small size, not repeating the title).
 - Outputs a concept brief, and an image when a generator is available. Saves to packaging.
 
@@ -114,7 +112,7 @@ Breaks down one short-form video (Reel, TikTok, Short or local file) beat for be
 - Deepgram nova-3 for word-timed transcript; ffmpeg for scene cuts, flash/fade transitions and frames; the agent views the frames itself. No video model.
 - Scripts do the mechanical parts (`prepare.py`: download, transcript, cuts, frames; `timeline.py`: join speech to visual beats and check coverage). The agent describes frames, groups beats, corrects the transcript from captions and writes the structure.
 - Output is a local JSON breakdown plus a short summary. Needs a terminal, ffmpeg, yt-dlp and a Deepgram key.
-- Used by `researcher` (study outliers), `repurpose` (copy a format) and `analyst` (the user's own shorts).
+- Used by the research skills (study outliers), `repurpose` (copy a format) and `analyst` (the user's own shorts).
 
 ### repurpose
 Turns one piece of content into others.
@@ -136,16 +134,6 @@ Shared references the skills read, written once and kept in the repo:
 
 First versions are written from general best practice; refine them with research on what's working now.
 
-## Build order
-
-1. `setup` and the Content OS changes it depends on (About You, style profile).
-2. `style`.
-3. `content-director`.
-4. `researcher` → `outliner` → `script-writer`.
-5. Knowledge files, then `packager`, `titles`, `thumbnails`.
-6. `analyst` (after the analytics additions in Content OS).
-7. `repurpose`.
-
 ## Open questions
 
 - Check each target app's connector settings accepts an `Authorization: Bearer cos_…` header. Desktop apps that run local MCP servers can always use `mcp-remote` or the stdio server; some web connector dialogs only offer OAuth.
@@ -164,7 +152,7 @@ Follow `knowledge/standalone.md` after the user declines the Content OS connecti
 
 `b-roll` searches Pixabay, Pexels and Unsplash with the user's own API keys, then plans and renders full-frame cutaways from those or user-supplied video clips while preserving original audio. It does not claim AI generation or an editable editor timeline.
 
-Additional production skills render source-preserving B-roll and short clips, and mix supplied music and sound effects. Screen-recording and editor-connection discover compatible host tools; their presence alone does not establish a working provider or editor integration.
+Additional production skills render source-preserving B-roll and short clips, and mix supplied music and sound effects. `tutorial-editor` and `editor-connection` discover compatible host tools; their presence alone does not establish a working provider or editor integration.
 
 `full-edit` runs a whole edit from raw footage: `rough-cut`, `audio-design`'s voice levelling, a beat plan, graphics built from the Video Manifest template bank or a motion tool, face-centred punch-in zooms and graphic overlays composited with ffmpeg (`composite.py`), captions (`captions.py`), a contact-sheet check for static stretches, and `quality-control`. It renders a new file, or hands the same pieces to `capcut-editor`, `premiere-pro` or `davinci-resolve` to place in the creator's timeline. `audio-design` measures loudness range and true peak with ffmpeg and evens speech with `speechnorm` before a linear `loudnorm` pass. `captions.py` turns a word-timed transcript into an SRT, burned-in word-highlighted captions or a transparent caption track, styled from the manifest's `captions` and `brand`.
 
@@ -175,10 +163,6 @@ Additional production skills render source-preserving B-roll and short clips, an
 `premiere-pro` connects through the Premiere Pro Bridge (MCP server and CEP panel, packaging the MIT `premiere-pro-mcp`). `davinci-resolve` installs the MIT `davinci-resolve-mcp` server at a pinned release, creates projects from bundled frame-rate templates (the API cannot set the playback frame rate), and checks renders against the output file.
 
 `faceless-video` takes a topic through research, a script, a voiceover, a Deepgram transcript, a validated shot list and sequential style-referenced images to a Ken Burns render with captions. `graphics-remix` studies the motion graphics in a linked or local video, recreates one or all of them as HyperFrames templates with a style guide, saves them to a HyperFrames library or the Video Manifest's template bank (`tpl.py bank-add`, never replacing creator templates), and can edit new footage in that style. `yt-description` writes a long-form description from the channel's latest descriptions, a transcript of the final export and a local link registry; Content OS has no description field, so it is delivered in chat and saved locally.
-
-`yt-video-research` extends topic research with video and transcript breakdowns and public-comment analysis, using vidIQ when available and other sources otherwise. Save research to the idea only when the user requests it, preserving existing research.
-
-`instagram-research` studies public competitor posts and can rank user-supplied post data by creator/format median with sample-size safeguards. Data collection requires an available source; the skill never changes a feed automatically.
 
 `video-toolbox` picks an open-source tool from a bundled, dated catalogue, preferring ContentAgent's own skills, then uses it to make the result in the creator's style. It installs nothing without the user's go-ahead.
 

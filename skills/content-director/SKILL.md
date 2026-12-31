@@ -1,6 +1,6 @@
 ---
 name: content-director
-description: Builds and runs the user's content strategy and plan for YouTube and Instagram, grounded in their business, audience and past performance. Sets content pillars, the long/short-form mix and cadence, creates and prioritises ideas on the Content OS boards, reviews the plan, and routes work to the researcher, outliner, script-writer, packager and repurpose skills. Use when the user asks what to post, wants a content strategy or plan, asks to fill, review, prioritise or clean up their content board, or asks "what should I work on next?".
+description: Builds and runs the user's content strategy and plan for YouTube and Instagram, grounded in their business, audience and past performance. Sets content pillars, the long/short-form mix and cadence, creates and prioritises ideas on the Content OS boards, reviews the plan, and routes work to the research, content-interview, script-writer, YouTube title and thumbnail, and repurpose skills. Use when the user asks what to post, wants a content strategy or plan, asks to fill, review, prioritise or clean up their content board, or asks "what should I work on next?".
 ---
 
 # Content director
@@ -46,7 +46,7 @@ Create ideas so each column holds about the next 2-4 weeks of work.
 
 For each idea:
 - Fits a pillar and the audience, and is something the user can make.
-- Has a reason to exist now: a proven topic (outlier from a competitor, their own best performer), a trend, a question their audience keeps asking, or a gap in the niche. Use `researcher` or vidIQ for evidence when the user wants it validated.
+- Has a reason to exist now: a proven topic (outlier from a competitor, their own best performer), a trend, a question their audience keeps asking, or a gap in the niche. Use `yt-video-research`, `instagram-research` or vidIQ for evidence when the user wants it validated.
 - Check it isn't already on the board or published (search names and premises on both boards).
 
 Propose the list first as a table: name, type, pillar, one-line premise, why now. Let the user cut and edit. Then `create_content_idea` with:
@@ -80,10 +80,10 @@ Report it as a short list of problems and the fix for each, then do the fixes th
 ## Routing
 
 You decide what happens next; the specialist skills do the work. Hand off with the idea's name and id:
-- Needs validating, competitor angles or facts → `researcher`
-- Topic is clear, needs structure → `outliner`
+- Needs validating, competitor angles or facts → `yt-video-research`, or `instagram-research` for Reels and carousels
+- Topic is clear, needs structure → `content-interview`
 - Outline approved → `script-writer`
-- Needs a title and thumbnail → `packager`
+- Needs a title and thumbnail → `youtube-titles`, then `youtube-thumbnails`
 - Published and needs a verdict → `analyst`
 - Published long form with good moments → `repurpose`
 

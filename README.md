@@ -1,6 +1,6 @@
 # ContentAgent
 
-Content-creation skills for YouTube and Instagram creators, using Content OS by default, with a standalone local mode: a content director, researcher, outliner, script writer, style profile, packaging (titles and thumbnails), analyst and repurposing.
+Content-creation skills for YouTube and Instagram creators, using Content OS by default, with a standalone local mode: research, outlines, scripts, YouTube titles and thumbnails, video editing, motion graphics and more, in your own style.
 
 See [SPEC.md](SPEC.md) for how it fits together.
 
@@ -71,46 +71,54 @@ Restart your app, then say **"run ContentAgent setup"**. It checks your connecti
 
 New here? Start with the [guide](docs/README.md). Click any skill to see what it is, how to use it and how it works.
 
+### Core skills
+
+These take you from an idea to a finished video.
+
 | Skill | What it does |
 |---|---|
-| [`setup`](docs/2-plan-and-research/setup.md) | Checks connections and builds your About You profile |
-| [`style`](docs/2-plan-and-research/style.md) | Builds your style profile from your content and a short interview |
-| [`content-director`](docs/2-plan-and-research/content-director.md) | Strategy, plan and board priorities; routes work to the other skills |
-| [`researcher`](docs/2-plan-and-research/researcher.md) | Topic ideas, outliers, competitors and facts |
-| [`yt-video-research`](docs/2-plan-and-research/yt-video-research.md) | Research a video topic using competitors, transcripts and comments |
-| [`instagram-research`](docs/2-plan-and-research/instagram-research.md) | Research and rank public Instagram competitor posts |
-| [`outliner`](docs/2-plan-and-research/outliner.md) | Workshops a video idea and outlines it before scripting |
-| [`content-interview`](docs/2-plan-and-research/content-interview.md) | Interviews a video idea into a loose script outline |
-| [`script-writer`](docs/3-write-and-package/script-writer.md) | Writes long- and short-form scripts in your voice |
-| [`packager`](docs/3-write-and-package/packager.md) | Plans the title and thumbnail together |
-| [`yt-description`](docs/3-write-and-package/yt-description.md) | Writes a long-form YouTube description in your channel's format, with real chapters |
-| [`titles`](docs/3-write-and-package/titles.md) | Writes and scores titles and short-form hook text |
-| [`thumbnails`](docs/3-write-and-package/thumbnails.md) | Thumbnail concepts and images |
-| [`analyst`](docs/7-repurpose-and-improve/analyst.md) | How a video did against your normal, and why |
-| [`repurpose`](docs/7-repurpose-and-improve/repurpose.md) | Long form into shorts, videos into carousels |
-| [`carousel-generator`](docs/7-repurpose-and-improve/carousel-generator.md) | Create reusable carousel designs and optional video slides |
-| [`video-breakdown`](docs/7-repurpose-and-improve/video-breakdown.md) | Beat-by-beat breakdown of a short-form video |
-| [`video-manifest`](docs/4-edit-your-videos/video-manifest.md) | Capture an editing style from project files, video and interviews |
-| [`storyboard`](docs/6-motion-graphics-and-3d/storyboard.md) | Review storyboard for motion graphics, checked against your Video Manifest |
-| [`youtube-editing-style`](docs/4-edit-your-videos/youtube-editing-style.md) | Analyse the editing style of a long-form or short video |
-| [`rough-cut`](docs/4-edit-your-videos/rough-cut.md) | Transcribe with word timings, and cut out silences and bad takes |
-| [`full-edit`](docs/4-edit-your-videos/full-edit.md) | Raw footage to finished video: rough cut, levelled audio, motion graphics, zooms and captions |
-| [`capcut-editor`](docs/5-connect-your-editor/capcut-editor.md) | Connect to CapCut: rough-cut drafts, graphics, text, audio, zooms and export |
-| [`audio-design`](docs/4-edit-your-videos/audio-design.md) | Even out the voice, and mix in your music and sound effects |
-| [`b-roll`](docs/4-edit-your-videos/b-roll.md) | Find free stock footage, then insert it or your own clips over your video |
-| [`short-clip`](docs/7-repurpose-and-improve/short-clip.md) | Reframe a selected interval as a vertical clip |
-| [`face-tracking`](docs/4-edit-your-videos/face-tracking.md) | Find face positions for a face-following crop |
-| [`gaze-analysis`](docs/4-edit-your-videos/gaze-analysis.md) | Propose camera/screen layouts from corroborated cues |
-| [`rotoscope`](docs/4-edit-your-videos/rotoscope.md) | Cut the speaker out so text and graphics can sit behind them |
-| [`faceless-video`](docs/4-edit-your-videos/faceless-video.md) | One topic to a finished faceless video: script, voiceover, AI images, Ken Burns and captions |
-| [`graphics-remix`](docs/6-motion-graphics-and-3d/graphics-remix.md) | Study or recreate the motion graphics in any video, save them as templates, or edit your footage in that style |
-| [`screen-recording`](docs/4-edit-your-videos/screen-recording.md) | Plan, capture or edit a screen-share with available tools |
-| [`eye-contact`](docs/4-edit-your-videos/eye-contact.md) | Make the speaker look into the camera when they were reading or looking beside it |
-| [`quality-control`](docs/4-edit-your-videos/quality-control.md) | Check a finished video before you publish it, and list what to fix |
-| [`premiere-pro`](docs/5-connect-your-editor/premiere-pro.md) | Connect to Premiere Pro: cuts, captions, graphics, zooms, markers and export |
-| [`davinci-resolve`](docs/5-connect-your-editor/davinci-resolve.md) | Connect to DaVinci Resolve: projects, timelines, graphics, captions and renders |
-| [`editor-connection`](docs/5-connect-your-editor/editor-connection.md) | Discover and use available video-editor connections |
-| [`video-toolbox`](docs/6-motion-graphics-and-3d/video-toolbox.md) | Describe a graphic or video job; it picks the best of about 80 free tools and makes it in your style |
+| [`setup`](docs/2-core-skills/setup.md) | Checks connections and builds your About You profile |
+| [`style`](docs/2-core-skills/style.md) | Builds your style profile from your content and a short interview |
+| [`yt-video-research`](docs/2-core-skills/yt-video-research.md) | Find video ideas and outliers, research a topic, or study a competitor |
+| [`instagram-research`](docs/2-core-skills/instagram-research.md) | Research and rank public Instagram competitor posts |
+| [`content-interview`](docs/2-core-skills/content-interview.md) | Interviews you about an idea and turns it into an outline |
+| [`script-writer`](docs/2-core-skills/script-writer.md) | Writes and fact-checks long- and short-form scripts in your voice |
+| [`youtube-titles`](docs/2-core-skills/youtube-titles.md) | Writes and scores YouTube titles, each with a thumbnail direction |
+| [`youtube-thumbnails`](docs/2-core-skills/youtube-thumbnails.md) | YouTube thumbnail concepts and images that pair with the title |
+| [`video-manifest`](docs/2-core-skills/video-manifest.md) | Capture an editing style from project files, video and interviews |
+| [`full-edit`](docs/2-core-skills/full-edit.md) | Raw footage to finished video: rough cut, levelled audio, motion graphics, zooms and captions |
+| [`rough-cut`](docs/2-core-skills/rough-cut.md) | Transcribe with word timings, and cut out silences and bad takes |
+| [`storyboard`](docs/2-core-skills/storyboard.md) | Review storyboard for motion graphics, checked against your Video Manifest |
+| [`video-toolbox`](docs/2-core-skills/video-toolbox.md) | Describe a graphic or video job; it picks the best of about 80 free tools and makes it in your style |
+| [`graphics-remix`](docs/2-core-skills/graphics-remix.md) | Study or recreate the motion graphics in any video, save them as templates, or edit your footage in that style |
+| [`tutorial-editor`](docs/2-core-skills/tutorial-editor.md) | Plan, capture or edit a tutorial or screen-share with available tools |
+| [`quality-control`](docs/2-core-skills/quality-control.md) | Check a finished video before you publish it, and list what to fix |
+
+### Additional skills
+
+Extras for when you need them. They are installed too.
+
+| Skill | What it does |
+|---|---|
+| [`content-director`](docs/3-additional-skills/content-director.md) | Strategy, plan and board priorities; routes work to the other skills |
+| [`yt-description`](docs/3-additional-skills/yt-description.md) | Writes a long-form YouTube description in your channel's format, with real chapters |
+| [`analyst`](docs/3-additional-skills/analyst.md) | How a video did against your normal, and why |
+| [`audio-design`](docs/3-additional-skills/audio-design.md) | Even out the voice, and mix in your music and sound effects |
+| [`b-roll`](docs/3-additional-skills/b-roll.md) | Find free stock footage, then insert it or your own clips over your video |
+| [`eye-contact`](docs/3-additional-skills/eye-contact.md) | Make the speaker look into the camera when they were reading or looking beside it |
+| [`rotoscope`](docs/3-additional-skills/rotoscope.md) | Cut the speaker out so text and graphics can sit behind them |
+| [`faceless-video`](docs/3-additional-skills/faceless-video.md) | One topic to a finished faceless video: script, voiceover, AI images, Ken Burns and captions |
+| [`youtube-editing-style`](docs/3-additional-skills/youtube-editing-style.md) | Analyse the editing style of a long-form or short video |
+| [`face-tracking`](docs/3-additional-skills/face-tracking.md) | Find face positions for a face-following crop |
+| [`gaze-analysis`](docs/3-additional-skills/gaze-analysis.md) | Propose camera/screen layouts from corroborated cues |
+| [`editor-connection`](docs/3-additional-skills/editor-connection.md) | Discover and use available video-editor connections |
+| [`capcut-editor`](docs/3-additional-skills/capcut-editor.md) | Connect to CapCut: rough-cut drafts, graphics, text, audio, zooms and export |
+| [`premiere-pro`](docs/3-additional-skills/premiere-pro.md) | Connect to Premiere Pro: cuts, captions, graphics, zooms, markers and export |
+| [`davinci-resolve`](docs/3-additional-skills/davinci-resolve.md) | Connect to DaVinci Resolve: projects, timelines, graphics, captions and renders |
+| [`repurpose`](docs/3-additional-skills/repurpose.md) | Long form into shorts, videos into carousels |
+| [`short-clip`](docs/3-additional-skills/short-clip.md) | Reframe a selected interval as a vertical clip |
+| [`carousel-generator`](docs/3-additional-skills/carousel-generator.md) | Create reusable carousel designs and optional video slides |
+| [`video-breakdown`](docs/3-additional-skills/video-breakdown.md) | Beat-by-beat breakdown of a short-form video |
 
 Every skill checks for a new ContentAgent version once a week before it starts.
 

@@ -1,6 +1,6 @@
 # What makes a good thumbnail
 
-Read by `thumbnails` and `packager`. A thumbnail is seen at about the size of a stamp, for under a second, next to a dozen others. It has to win that.
+Read by `youtube-thumbnails`. A thumbnail is seen at about the size of a stamp, for under a second, next to a dozen others. It has to win that.
 
 ## The rules
 

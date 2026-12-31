@@ -42,7 +42,7 @@ Advanced (don't ask, mention they exist): `tts_model` (`inworld-tts-2`), `speaki
 
 ## Stage 1: Research
 
-Research the topic from your own knowledge; use `researcher` or web search when it's time-sensitive (news, recent releases, live stats) or the facts are niche. Write `research.md`: 8–15 specific, concrete facts (names, numbers, places, dates), with the single most surprising one marked **HOOK**. Drop anything you aren't confident is true.
+Research the topic from your own knowledge; use web search when it's time-sensitive (news, recent releases, live stats) or the facts are niche. Write `research.md`: 8–15 specific, concrete facts (names, numbers, places, dates), with the single most surprising one marked **HOOK**. Drop anything you aren't confident is true.
 
 **Show:** the facts and the chosen hook.
 

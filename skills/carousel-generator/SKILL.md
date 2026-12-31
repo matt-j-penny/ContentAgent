@@ -9,7 +9,7 @@ Follow [references/before-you-start.md](references/before-you-start.md) first. C
 
 ## Prepare the content
 
-Identify the topic or source video, intended audience and desired outcome. If starting from a video, read its transcript or use material supplied by the user, select self-contained moments and verify timestamps against the source. Write concise slide copy and a caption in the creator's voice. Choose a CTA suited to their actual objective; do not force an offer. Where appropriate, route research through `researcher` or source selection through `repurpose`.
+Identify the topic or source video, intended audience and desired outcome. If starting from a video, read its transcript or use material supplied by the user, select self-contained moments and verify timestamps against the source. Write concise slide copy and a caption in the creator's voice. Choose a CTA suited to their actual objective; do not force an offer. Where appropriate, route research through `yt-video-research` or `instagram-research` or source selection through `repurpose`.
 
 ## Create or reuse a design
 

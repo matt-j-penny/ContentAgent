@@ -1,18 +1,26 @@
 # ContentAgent
 
-ContentAgent is a set of skills that teach your AI how to make content.
+ContentAgent is a set of 35 skills that teach your AI how to make content.
 
 A skill is a set of instructions for one job, like cutting a video or writing a title. You ask in plain English and your AI picks the right one.
 
-Start here:
-
 1. [Install ContentAgent](1-install/README.md)
+2. [Core skills](2-core-skills/README.md). The 16 skills that take you from an idea to a finished video.
+3. [Additional skills](3-additional-skills/README.md). 19 extras, such as B-roll, carousels and editing in CapCut.
 
-Then see what's inside:
+## A typical video
 
-2. [Plan and research](2-plan-and-research/README.md). Work out what to make.
-3. [Write and package](3-write-and-package/README.md). Scripts, titles and thumbnails.
-4. [Edit your videos](4-edit-your-videos/README.md). Raw footage to finished video.
-5. [Connect your editor](5-connect-your-editor/README.md). CapCut, Premiere Pro or DaVinci Resolve.
-6. [Motion graphics and 3D](6-motion-graphics-and-3d/README.md). Graphics in your own style.
-7. [Repurpose and improve](7-repurpose-and-improve/README.md). Get more from every video.
+1. Find an idea with `yt-video-research`.
+2. Turn it into an outline with `content-interview`.
+3. Choose the title and thumbnail with `youtube-titles` and `youtube-thumbnails`.
+4. Write it with `script-writer`, then film it.
+5. Edit it with `full-edit`.
+6. Check it with `quality-control`.
+
+## Using it with Content OS
+
+When Content OS is connected, the skills know your business and your style. Your ideas, outlines, scripts, titles and thumbnail ideas are saved to your content plan.
+
+Your videos and editing files aren't uploaded to Content OS. Each page tells you what that skill does with Content OS.
+
+You can also use ContentAgent on its own. Your work is saved in a folder on your computer instead.

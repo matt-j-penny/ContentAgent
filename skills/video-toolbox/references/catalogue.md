@@ -50,7 +50,7 @@ Use when: the user needs to record a screen demo or tutorial. Human-operated; no
 
 **OpenScreen** — github.com/getopenscreen/openscreen · MIT · desktop app, or `npx skills add getopenscreen/openscreen --skill openscreen-demo` · agent-ready
 Best at: recording a screen or window with webcam overlay, auto-zoom that follows the cursor, captions and MP4/GIF export; also has a command line.
-Use when: the user needs to record a demo or walkthrough and has no recorder. For syncing and cutting an existing screen + webcam recording use the `screen-recording` skill. Project format still changes between versions.
+Use when: the user needs to record a demo or walkthrough and has no recorder. For syncing and cutting an existing screen + webcam recording use the `tutorial-editor` skill. Project format still changes between versions.
 
 **RobustVideoMatting** — github.com/PeterL1n/RobustVideoMatting · GPL-3.0 · PyTorch
 Best at: cutting a person out of video with steady edges from frame to frame.

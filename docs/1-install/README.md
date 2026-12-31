@@ -37,4 +37,4 @@ You can add these later.
 
 ContentAgent checks for updates once a week. If you uploaded the skills to Claude Desktop by hand, upload them again to update.
 
-Next: [Plan and research](../2-plan-and-research/README.md)
+Next: [Core skills](../2-core-skills/README.md)

@@ -23,9 +23,9 @@ In order. Each idea is in exactly one.
 
 | Status | Means | The idea should have | Who moves it here |
 |---|---|---|---|
-| `Idea` | A captured idea, not being worked on yet | `name`, ideally a one-line `premise` | content-director, researcher, repurpose, or the user |
-| `Researching` | Topic, competitors and facts are being gathered | `premise` | researcher, when it starts on the idea |
-| `Scripting` | Outline and script are being written | A clear `premise` | outliner or script-writer, when they start |
+| `Idea` | A captured idea, not being worked on yet | `name`, ideally a one-line `premise` | content-director, a research skill, repurpose, or the user |
+| `Researching` | Topic, competitors and facts are being gathered | `premise` | yt-video-research, when it starts on the idea |
+| `Scripting` | Outline and script are being written | A clear `premise` | content-interview (when the user agrees) or script-writer |
 | `Planning Filming` | Script is done; shots, B-roll and proof are being planned | `script_idea` | script-writer, once the user approves the saved script |
 | `To Record` | Ready to film | Script, packaging chosen | The user (a skill only when asked) |
 | `To Edit` | Filmed, waiting on the edit | | The user |
@@ -50,17 +50,17 @@ What each field is for, how it appears in the app, and which skill writes it. Ri
 |---|---|---|---|---|
 | `name` | Title | text | Working title of the idea. Short and descriptive; not the final packaged title | Anyone creating the idea |
 | `content_type` | Type | `YT Long Form` / `Short Form` / `Email` | The format. Decides the board | Creator of the idea |
-| `premise` | Premise: "Core Premise / Hook" | HTML | The core idea and why people should care: one or two sentences up top, then the angle, the promise to the viewer, and key talking points as toggles | content-director, researcher, outliner |
+| `premise` | Premise: "Core Premise / Hook" | HTML | The core idea and why people should care: one or two sentences up top, then the angle, the promise to the viewer, and key talking points as toggles | content-director, yt-video-research, content-interview |
 | `script_idea` | Script Idea | HTML | The finished script, and nothing else | script-writer only |
 | `todo` | To Do | HTML checklist | Open tasks for this idea (get a guest, record B-roll of X) | Any skill, adding items only |
-| `ai_research` | AI Research | HTML | Research findings. Only write here when the user asks to save research; by default research stays local | researcher, when asked |
-| `body_text` | Proof → Notes | HTML | Notes about proof and sources | researcher, when asked |
-| `thumbnail_ideas` | Packaging → Notes | HTML | Loose thumbnail and title brainstorming that isn't a finished option yet | packager, thumbnails |
+| `ai_research` | AI Research | HTML | Research findings. Only write here when the user asks to save research; by default research stays local | yt-video-research, instagram-research, when asked |
+| `body_text` | Proof → Notes | HTML | Notes about proof and sources | yt-video-research, when asked |
+| `thumbnail_ideas` | Packaging → Notes | HTML | Loose thumbnail and title brainstorming that isn't a finished option yet | youtube-titles, youtube-thumbnails |
 | `editing_idea` | Editing Idea (hidden tab) | HTML | Visual style, pacing, transitions | Leave alone for now |
 | `publish_date` | Publish date | `YYYY-MM-DD` | Planned or actual publish date | content-director, or the user |
 | `tags` | Tags | string[] | Content pillar and topic tags. content-director decides the set; keep it small and reuse existing tags | content-director |
-| `inspiration_url` | Inspiration | URL | The video or post that sparked the idea | researcher, content-director |
-| `outlier_factor` | Outlier | number | How far the inspiration video outperformed its channel (e.g. `4.2` = 4.2× the channel's typical views) | researcher, from vidIQ or comparison |
+| `inspiration_url` | Inspiration | URL | The video or post that sparked the idea | yt-video-research, instagram-research, content-director |
+| `outlier_factor` | Outlier | number | How far the inspiration video outperformed its channel (e.g. `4.2` = 4.2× the channel's typical views) | yt-video-research, from vidIQ or comparison |
 | `featured_images` | | string[] | Image URLs shown on the card | Leave alone |
 | `youtube_video_id` | Linked YouTube video | text | The published video's ID. Links stats to the idea. Find it with `list_youtube_videos` | analyst, or when moving to `Published` |
 
@@ -151,10 +151,10 @@ The app also understands these blocks:
 ## The usual flow
 
 1. **content-director** creates ideas in `Idea` with a name, type, one-line premise and tags, and orders the column by priority.
-2. **researcher** moves an idea to `Researching`, works locally, then tightens the `premise` and sets `inspiration_url` and `outlier_factor`. Research stays local unless the user asks to save it to `ai_research`.
-3. **outliner** moves it to `Scripting` and writes the outline locally (or into premise toggles if the user wants it in the app).
+2. **yt-video-research** moves an idea to `Researching`, works locally, then offers to tighten the `premise` and sets `inspiration_url` and `outlier_factor`. Research stays local unless the user asks to save it to `ai_research`.
+3. **content-interview** turns it into an outline, adds the approved outline below the existing premise as toggles, and moves it to `Scripting` if the user agrees.
 4. **script-writer** writes the script, saves it to `script_idea`, and once the user approves it moves the idea to `Planning Filming`.
-5. **packager / titles / thumbnails** add packaging options at any point after the premise is clear.
+5. **youtube-titles** and **youtube-thumbnails** add packaging options at any point after the premise is clear.
 6. The user records, edits and publishes, moving the card themselves.
 7. **analyst** links `youtube_video_id` once it's live and reports on performance.
 8. **repurpose** creates new `Short Form` ideas from a published long-form one, each with its own premise and, when written, its script.

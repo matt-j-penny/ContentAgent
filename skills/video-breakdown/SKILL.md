@@ -1,6 +1,6 @@
 ---
 name: video-breakdown
-description: Break down a short-form video (Instagram Reel, TikTok, YouTube Short, or a local file) beat for beat - what is said and exactly when, what is on screen at every moment, how they line up, the hook, structure, pacing, captions, CTA and copyable editing techniques. Use when the user shares a short-form video link and asks to analyse, break down, reverse-engineer or study it, or when researcher, repurpose or analyst need a detailed breakdown of one.
+description: Break down a short-form video (Instagram Reel, TikTok, YouTube Short, or a local file) beat for beat - what is said and exactly when, what is on screen at every moment, how they line up, the hook, structure, pacing, captions, CTA and copyable editing techniques. Use when the user shares a short-form video link and asks to analyse, break down, reverse-engineer or study it, or when a research skill, repurpose or analyst needs a detailed breakdown of one.
 ---
 
 # Video breakdown
